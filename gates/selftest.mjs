@@ -10,9 +10,7 @@ import { compare, items } from './items.mjs';
 import { canaries, decide, judge, prepare, read_answers } from './test262/judge.mjs';
 import { list, metadata } from './test262/list.mjs';
 import { suite } from '../toolchain/get.mjs';
-import { kept } from '../front/keep.mjs';
 import { kinds } from '../front/kinds.mjs';
-import { image_of } from '../front/parse.mjs';
 import * as page from './page/judge.mjs';
 import * as page_list from './page/list.mjs';
 import * as svelte from './svelte/list.mjs';
@@ -752,7 +750,10 @@ test(
 	}
 );
 
-test('only the image of the library is kept, and only for the same library', () => {
+test('only the image of the library is kept, and only for the same library', async () => {
+	// Not at the top: some of these tests also run where nothing is installed in front/.
+	const { kept } = await import('../front/keep.mjs'),
+		{ image_of } = await import('../front/parse.mjs');
 	const at = join(dir, 'parsed'),
 		question = (path, text) => `${JSON.stringify({ path, kind: 'module', given: true, before: '', after: '', text })}\n`,
 		one = question('library', 'export const a = 1;'),
