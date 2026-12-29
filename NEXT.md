@@ -38,7 +38,7 @@ A hint in the report about what grows would help more than any one of these.
 
 ## Later
 
-* Svelte before 5.56, which works differently inside. Windows. A name on npm.
+* Svelte before 5.56, which works differently inside. Windows. A release that also publishes on npm.
 * Blood Browser instead of Chrome for the playback, for whoever has no Chrome. It gave the same answer in 237 of the 270 examples. It cannot
   list the listeners of an element, and does not look again at what is under a mouse that stays still.
 * A Mac runs `gates/check` and `gates/install.mjs`. The other gates only run on Linux.

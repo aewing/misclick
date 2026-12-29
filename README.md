@@ -104,12 +104,12 @@ The buggy checkout is in [examples/guide](examples/guide), and the fixed one in 
 In your project:
 
 ```sh
-npm install -D https://github.com/aewing/misclick/releases/latest/download/misclick.tgz
+npm install -D misclick
 ```
 
 It runs on Linux (x86-64 and ARM) and on Macs with Apple silicon, with Node 22.13 or later and Svelte 5.56 or later. The tests were
-run with Svelte 5.56.0 to 5.63.0. A newer one is taken as well, and then the result says that it was not tested. It is not on
-npm yet. Version 0.1 was called `svelte-tla`. To build it from source: `npm ci --prefix front && node toolchain/pack.mjs .`, with Clang 16 or later.
+run with Svelte 5.56.0 to 5.63.0. A newer one is taken as well, and then the result says that it was not tested. Version
+0.1 was called `svelte-tla`. To build it from source: `npm ci --prefix front && node toolchain/pack.mjs .`, with Clang 16 or later.
 
 SvelteKit 3 is tested. SvelteKit 2 also works, tried by hand.
 With Chrome or Chromium installed, a bug that it finds is played back there. A bug that only happens where Firefox and Safari differ from

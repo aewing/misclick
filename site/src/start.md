@@ -10,14 +10,8 @@ description: Install Misclick in a Svelte project, write a first spec, find a bu
 You need Linux, or a Mac with Apple silicon, with Node 22.13 or later, and a project with Svelte 5.56 or later. A project with SvelteKit 3 works too. In the folder of your project:
 
 ```sh
-npm install -D https://github.com/aewing/misclick/releases/latest/download/misclick.tgz
+npm install -D misclick
 ```
-
-<div class="note">
-
-Install it from this address and not by its name: the package `misclick` on npm belongs to somebody else.
-
-</div>
 
 If Chrome or Chromium is installed, a bug that is found is played back in it. If yours is in an unusual place, put its path into the variable `CHROME`. `npx misclick --help` lists the options.
 
