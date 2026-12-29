@@ -318,6 +318,9 @@ const in_page = `
 	let still = [];
 	globalThis.__stops = async () => {
 		__starts(true);
+		// On a slow computer it can have begun late, and still be moving when it has long stopped by the clock of the page.
+		const over = [...moving].filter(([a, from]) => a.effect?.target?.isConnected && a.playState === 'running' && now - from >= a.effect.getComputedTiming().endTime);
+		if (over.length) await Promise.race([Promise.allSettled(over.map(([a]) => a.finished)), new Promise((done) => later(done, 2000))]);
 		still = put_right().map(([a]) => a).filter((a) => a.playState === 'running');
 		if (!still.length) return;
 		for (const a of still) a.pause();
