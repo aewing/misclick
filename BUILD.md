@@ -35,7 +35,7 @@ before that says what does not work yet. SvelteKit is out of scope.
 
 ## Blood
 
-The language is a young pre-alpha, pinned at 0.0.19. Do not write it from memory. The language guide ships inside the
+The language is a young pre-alpha, pinned at 0.0.26. Do not write it from memory. The language guide ships inside the
 toolchain under `share/skill/`: `SKILL.md`, `std.sig`, `pkg.sig`, and `references/language.md`, `errors.md` and `traps.md`.
 
 ## What to treat with care
