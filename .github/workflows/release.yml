@@ -1,11 +1,10 @@
 name: Release
 
-# One package with the engine for each kind of computer that it runs on. It is tried on all of them. A tag such as v0.1.0 puts it
-# on the page of releases, from where `npm install` takes it.
+# One package with the engine for each kind of computer that it runs on. It is tried on all of them. If front/package.json on main
+# has a version that is not released yet, this tags it and puts it on the page of releases, from where `npm install` takes it.
 on:
   push:
-    tags: ['v0.*']
-    branches: ['try/**']
+    branches: [main, 'try/**']
   pull_request:
     paths:
       - '.github/workflows/release.yml'
@@ -20,11 +19,35 @@ permissions:
 
 concurrency:
   group: release-${{ github.ref }}
-  cancel-in-progress: true
+  # A release is not stopped half way.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  version:
+    name: Is there a new version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.look.outputs.tag }}
+      is_new: ${{ steps.look.outputs.is_new }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: look
+        run: |
+          tag="v$(jq -er .version front/package.json)"
+          [[ "$tag" == v0.* ]] || { echo "$tag is not a v0.x"; exit 1; }
+          there=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "any(.[]; .tag_name == \"$tag\")")
+          [ "$there" = true ] && is_new=false || is_new=true
+          echo "$tag is new: $is_new"
+          printf 'tag=%s\nis_new=%s\n' "$tag" "$is_new" >> "$GITHUB_OUTPUT"
+        env: { GH_TOKEN: '${{ github.token }}' }
+
   engine:
     name: Build the engine, ${{ matrix.os }}
+    needs: version
+    # A pull request tries the package in any case, and only main releases it.
+    if: github.ref != 'refs/heads/main' || needs.version.outputs.is_new == 'true'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
@@ -117,8 +140,8 @@ jobs:
 
   publish:
     name: Put it on the page of releases
-    if: startsWith(github.ref, 'refs/tags/v0.')
-    needs: [use, mac]
+    if: github.ref == 'refs/heads/main'
+    needs: [version, use, mac]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -127,7 +150,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: package }
       - run: |
-          [ "v$(tar -xzOf svelte-tla.tgz package/package.json | jq -r .version)" = "$GITHUB_REF_NAME" ]
+          [ "v$(tar -xzOf svelte-tla.tgz package/package.json | jq -r .version)" = "$TAG" ]
           sha256sum svelte-tla.tgz | tee svelte-tla.tgz.sha256
-          gh release create "$GITHUB_REF_NAME" svelte-tla.tgz svelte-tla.tgz.sha256 --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
-        env: { GH_TOKEN: '${{ github.token }}' }
+          gh release create "$TAG" svelte-tla.tgz svelte-tla.tgz.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ needs.version.outputs.tag }}' }
