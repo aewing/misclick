@@ -2,7 +2,7 @@
 // A gate is only worth something if it fails for an engine that is missing, lies, stops early or refuses too much.
 import { strict as assert } from 'node:assert';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -10,7 +10,9 @@ import { compare, items } from './items.mjs';
 import { canaries, decide, judge, prepare, read_answers } from './test262/judge.mjs';
 import { list, metadata } from './test262/list.mjs';
 import { suite } from '../toolchain/get.mjs';
+import { kept } from '../front/keep.mjs';
 import { kinds } from '../front/kinds.mjs';
+import { image_of } from '../front/parse.mjs';
 import * as page from './page/judge.mjs';
 import * as page_list from './page/list.mjs';
 import * as svelte from './svelte/list.mjs';
@@ -749,3 +751,20 @@ test(
 		assert.match(r.stdout + r.stderr, /Was npm ci run in front\/\?[^]*acorn/);
 	}
 );
+
+test('only the image of the library is kept, and only for the same library', () => {
+	const at = join(dir, 'parsed'),
+		question = (path, text) => `${JSON.stringify({ path, kind: 'module', given: true, before: '', after: '', text })}\n`,
+		one = question('library', 'export const a = 1;'),
+		other = question('library', 'export const a = 2;');
+	let made = 0;
+	const ask = (q) => kept(q, (x) => (made++, image_of(x)), at);
+	kept(question('/a.js', 'let a;'), image_of, at);
+	kept(`${one}${question('/a.js', 'let a;')}`, image_of, at);
+	assert.ok(!existsSync(at));
+	for (const q of [one, one, other, other]) assert.deepEqual(ask(q), image_of(q));
+	assert.equal(made, 2);
+	assert.equal(readdirSync(at).length, 2);
+	// It still answers where it cannot keep anything.
+	assert.deepEqual(kept(one, image_of, join(at, readdirSync(at)[0], 'below')), image_of(one));
+});
