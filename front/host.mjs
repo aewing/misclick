@@ -5,6 +5,7 @@
 // It ends the engine when the command that started it, MISCLICK_CLI, is gone.
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { kept } from './keep.mjs';
 import { image_of } from './parse.mjs';
 import { answer_about_language } from './locale.mjs';
 import { project_of } from './project.mjs';
@@ -15,7 +16,7 @@ const answers = {
 	/** If it fails, the answer is why, after a "!", which no image begins with. */
 	parse: (text) => {
 		try {
-			return image_of(text, project_of);
+			return kept(text, (question) => image_of(question, project_of));
 		} catch (e) {
 			return `!${e?.refused ? e.message : (e?.stack ?? e)}`;
 		}

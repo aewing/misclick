@@ -46,6 +46,6 @@ A hint in the report about what grows would help more than any one of these.
 
 ## Good to know
 
-* `gates/ready.mjs` takes about 40 minutes. For one example: `node gates/check/run.mjs time/Steps`.
+* `gates/ready.mjs` takes about 25 minutes. For one example: `node gates/check/run.mjs time/Steps`.
 * `STATES=1` writes each state down and reads it back. It found what no example did: a map that lost a key.
 * To compare two engines on many components, keep the verdicts of the old one and look only at what changed.

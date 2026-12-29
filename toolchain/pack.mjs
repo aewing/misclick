@@ -36,7 +36,7 @@ try {
 	for (const path of ['cli', 'front', 'engine/lib', 'engine/page', 'engine/check', 'engine/data', 'LICENSE'])
 		cpSync(join(root, path), join(at, path), {
 			recursive: true,
-			filter: (from) => !/node_modules|\/front\/(harness|package)|README\.md$/.test(from)
+			filter: (from) => !/node_modules|\/front\/(harness|package|parsed)|README\.md$/.test(from)
 		});
 	if (engines.length === 0) build(join(at, 'engine', own));
 	for (const e of engines) {
