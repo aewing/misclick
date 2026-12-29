@@ -1,14 +1,36 @@
 # Misclick
 
-**Formal verification for Svelte.** Write down what must always be true of a component. `misclick check` tries every order of
-clicks, keys, replies, timers and prop changes, on Svelte's own compiler and runtime. You get `Verified`, or the exact steps
-that break your rule, played back in Chrome.
+**Formal verification for Svelte.** Write down what must always be true of a component. Misclick tries every order of clicks, keys,
+replies, timers and prop changes that it supports. It says `Verified`, or shows the exact steps that break your rule and plays them back
+in Chrome.
 
-Documentation: <https://misclick.vibes.dev/>
+[![The states of a checkout as dots, and the way to the one in which the customer is charged twice](site/src/images/share.png)](https://misclick.vibes.dev/)
+
+[Get started](https://misclick.vibes.dev/start/) · [Bugs it finds](https://misclick.vibes.dev/examples/) · [Writing specs](https://misclick.vibes.dev/specs/) · [What is supported](https://misclick.vibes.dev/supported/)
+
+> **This is early.** An AI wrote nearly all of it, and no person has reviewed it yet. [How far to trust it](#how-far-to-trust-it) says what it
+> was tested with.
+
+## Install
+
+In a project with Svelte 5.56 or later:
+
+```sh
+npm install -D misclick
+```
+
+Put a spec next to a component, such as `src/Checkout.spec.ts` next to `src/Checkout.svelte`, and check it:
+
+```sh
+npx misclick check src/Checkout.spec.ts
+```
+
+It needs Node 22.13 or later, on Linux (x86-64 or ARM) or a Mac with Apple silicon. SvelteKit 3 is tested. SvelteKit 2 also works, tried by
+hand. With Chrome or Chromium installed, a bug is played back there. `CHROME` can name another place for it.
 
 ## A bug it finds
 
-This checkout ignores a second click while a payment is being sent. It looks right.
+This checkout ignores a second click while a payment is being sent. It looks right, and it passes a test that clicks twice.
 
 ```ts
 async function pay() {
@@ -22,7 +44,7 @@ async function pay() {
 }
 ```
 
-The rule: a customer is never charged twice.
+The rule: a customer is never charged twice. This is the whole spec.
 
 ```ts
 import { settles, spec } from 'misclick';
@@ -56,6 +78,8 @@ export default spec(Checkout, {
 });
 ```
 
+Misclick finds the order of events that breaks it:
+
 ```
 $ npx misclick check src/Checkout.spec.ts
 ✗ Violated  src/Checkout.spec.ts
@@ -72,10 +96,6 @@ Chrome/159.0.8154.112 does the same, step by step.
 ```
 
 The first payment went through and only its answer was lost. The page offers "Pay" again, and the customer pays twice.
-
-![The states of the checkout as dots, and the way to the one in which the customer is charged twice](site/src/images/share.png)
-
-On the [first page of the documentation](https://misclick.vibes.dev/) you can run this search and try the checkout yourself.
 
 Give the order a number, stop it from changing once it was sent, and check again:
 
@@ -97,23 +117,7 @@ Given:     submit answers true or false, or fails with offline or answer lost
            rules about variables hold until the component is unmounted
 ```
 
-The buggy checkout is in [examples/guide](examples/guide), and the fixed one in [examples/checkout](examples/checkout).
-
-## Install
-
-In your project:
-
-```sh
-npm install -D misclick
-```
-
-It runs on Linux (x86-64 and ARM) and on Macs with Apple silicon, with Node 22.13 or later and Svelte 5.56 or later. The tests were
-run with Svelte 5.56.0 to 5.63.0. A newer one is taken as well, and then the result says that it was not tested. Version
-0.1 was called `svelte-tla`. To build it from source: `npm ci --prefix front && node toolchain/pack.mjs .`, with Clang 16 or later.
-
-SvelteKit 3 is tested. SvelteKit 2 also works, tried by hand.
-With Chrome or Chromium installed, a bug that it finds is played back there. A bug that only happens where Firefox and Safari differ from
-Chrome is not, and on a Mac neither is one that needs a choice from a `<select>`. The result says so. `CHROME` can name another place for it.
+[Try the checkout yourself](https://misclick.vibes.dev/), or read the [buggy one](examples/guide) and the [fixed one](examples/checkout).
 
 ## What it checks
 
@@ -121,8 +125,17 @@ Chrome is not, and on a Mac neither is one that needs a choice from a `<select>`
   `leadsTo`, with fairness).
 * **Without being asked:** no error is thrown, the page always shows the current values, and nothing is left behind after unmounting.
 
-The exit code is 0 for Verified, 1 for Violated, 2 for Refused, 3 for Incomplete and 4 for a fault of the tool, so it can run in CI. It is 5
-if nothing was checked, for example because the file is not there.
+## What it says
+
+| Result | Meaning | Exit code |
+|---|---|---|
+| `Verified` | Every state that the listed steps lead to was visited, and no rule breaks | 0 |
+| `Violated` | These steps break a rule | 1 |
+| `Refused` | The component or the spec uses something that is not supported. It is named | 2 |
+| `Incomplete` | Nothing is wrong in what was tried, but not everything was tried | 3 |
+| Tool fault | Chrome did something else, so this is a bug in Misclick. Please [report it](https://github.com/aewing/misclick/issues) | 4 |
+
+The exit code is 5 if nothing was checked, for example because the file is not there.
 
 ## Limits
 
@@ -133,6 +146,9 @@ if nothing was checked, for example because the file is not there.
   pages. If your page listens for one of them, the result is `Incomplete` and names it.
 * **The clock.** If a component reads the time, some lengths of time are tried: just more than each limit in your code, and an hour. That
   finds bugs, but without one the result is `Incomplete`. `never: ['waits']` leaves time out.
+* **Playing back.** Only Chrome is used for it. A bug that only happens where Firefox and Safari differ from Chrome is not played back, and on
+  a Mac neither is one that needs a choice from a `<select>`. The result says so.
+* **Svelte versions.** The tests were run with 5.56.0 to 5.63.0. A newer one is taken as well, and then the result says that it was not tested.
 * **Not there yet:** SvelteKit's `$app` modules other than `$app/environment`, and proofs for unlimited numbers of values.
 
 ## How far to trust it
@@ -161,7 +177,7 @@ it leaves out how Svelte schedules work, which is where bugs like the ones above
 them. [More on related work](DESIGN.md#15-where-the-ideas-come-from).
 
 **Why a JavaScript engine of its own?** To check every state, the whole memory of the program has to be saved, compared and
-restored, with pending promises and closures. V8 cannot do that from outside. 
+restored, with pending promises and closures. V8 cannot do that from outside.
 
 **What is Blood?** The language that the engine is written in, by [Anomaly](https://github.com/anomalyco/blood). It is a
 pre-alpha. What that means for trust is in the [design](DESIGN.md#12-what-must-be-trusted).
@@ -172,4 +188,9 @@ test262, the web platform tests, Svelte's own suite, and TLC. Reviews by people 
 
 ## More
 
-[BUILD.md](BUILD.md) says how the work proceeds. This project is not affiliated with Svelte. [MIT licence](LICENSE).
+- [Documentation](https://misclick.vibes.dev/)
+- [DESIGN.md](DESIGN.md): how it works, in detail
+- [BUILD.md](BUILD.md): how the work proceeds, for whoever wants to help
+
+To build it from source: `npm ci --prefix front && node toolchain/pack.mjs .`, with Clang 16 or later. Version 0.1 was called `svelte-tla`.
+This project is not affiliated with Svelte. [MIT licence](LICENSE).

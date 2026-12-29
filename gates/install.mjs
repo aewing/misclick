@@ -192,6 +192,12 @@ try {
 		}
 	};
 	await Promise.all(Object.entries(projects).map(check));
+	const readme = readFileSync(join(folder, 'svelte/node_modules/misclick/README.md'), 'utf8'),
+		lost = [...readme.matchAll(/\]\((?!https:|#)([^)]*)\)/g)].map(([, to]) => to);
+	if (!readme.startsWith('# Misclick\n') || lost.length) {
+		failed = true;
+		console.log(`WRONG  the README: ${lost.join(' ') || readme.slice(0, 80)}`);
+	} else console.log('right  the README');
 } finally {
 	rmSync(folder, { recursive: true, force: true });
 }

@@ -45,16 +45,23 @@ try {
 		// It is lost where files are handed from one job to another.
 		chmodSync(path, 0o755);
 	}
+	// The page on npm shows it, where its links to files of the project would go nowhere.
+	const files = `aewing/misclick/v${version}`,
+		readme = readFileSync(join(root, 'README.md'), 'utf8')
+			.replace(/(!\[[^\]]*\]\()(?!\w+:|#)/g, `$1https://raw.githubusercontent.com/${files}/`)
+			.replace(/(\]\()(?!\w+:|#)/g, `$1https://github.com/${files.replace('/v', '/blob/v')}/`);
+	writeFileSync(join(at, 'README.md'), readme);
 	writeFileSync(
 		join(at, 'package.json'),
 		JSON.stringify(
 			{
 				name: 'misclick',
 				version,
-				description: 'Formal verification for Svelte components',
+				description: 'Formal verification for Svelte: tries every order of clicks, keys, timers and server answers it models',
+				keywords: ['svelte', 'formal-verification', 'model-checking', 'testing', 'race-conditions', 'tla'],
 				type: 'module',
 				license: 'MIT',
-				repository: 'github:aewing/misclick',
+				repository: { type: 'git', url: 'git+https://github.com/aewing/misclick.git' },
 				homepage: 'https://misclick.vibes.dev/',
 				bin: { misclick: './cli/misclick.mjs' },
 				exports: { '.': { types: './cli/misclick.d.ts', default: './front/check/misclick.js' } },

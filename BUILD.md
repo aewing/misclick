@@ -48,8 +48,8 @@ toolchain under `share/skill/`: `SKILL.md`, `std.sig`, `pkg.sig`, and `reference
 
 ## Limits
 
-- Releases are `v0.x`. A new version in `front/package.json` that comes to `main` is tried on all systems, tagged and released by itself
-  (`.github/workflows/release.yml`).
+- Releases are `v0.x`. A new version in `front/package.json` that comes to `main` is tried on all systems, tagged, released and
+  published on npm by itself (`.github/workflows/release.yml`).
   There is no `v1.0.0` before every item of section 13 meets its gate, and no change to the repository's visibility or settings.
 - The repository is public. No secrets. Files contain no person's names, no quotes and no dated decision notes: state the
   rule itself. Commit with a no-reply address.
