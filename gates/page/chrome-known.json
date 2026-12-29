@@ -1369,6 +1369,7 @@
 		"/html/semantics/embedded-content/the-img-element/image-loading-lazy-below-viewport-dynamic.html",
 		"/html/semantics/embedded-content/the-img-element/image-loading-lazy-in-viewport-dynamic.html",
 		"/html/semantics/embedded-content/the-img-element/picture-loading-lazy.html",
+		"/html/semantics/embedded-content/the-img-element/srcset-natural-size-in-dynamic-iframe.html",
 		"/html/semantics/scripting-1/the-script-element/execution-timing/078.html",
 		"/html/semantics/scripting-1/the-script-element/execution-timing/082.html",
 		"/html/semantics/scripting-1/the-script-element/execution-timing/085.html",
