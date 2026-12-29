@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/Checkout.spec.ts
+$ npx misclick check src/Checkout.spec.ts
 ✗ Violated  src/Checkout.spec.ts
 
   ✗ neverChargedTwice

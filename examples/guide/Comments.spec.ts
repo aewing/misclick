@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import Comments from './Comments.svelte';
 
 export default spec(Comments, {

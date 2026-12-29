@@ -1,4 +1,4 @@
-import { any, settles, spec } from 'svelte-tla';
+import { any, settles, spec } from 'misclick';
 import AnswerAndChange from './AnswerAndChange.svelte';
 
 export default spec(AnswerAndChange, {

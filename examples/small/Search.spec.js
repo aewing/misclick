@@ -1,4 +1,4 @@
-import { spec, settles } from 'svelte-tla';
+import { spec, settles } from 'misclick';
 import Search from './Search.svelte';
 
 export default spec(Search, {

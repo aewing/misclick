@@ -1,5 +1,5 @@
 // node recording/record.mjs
-// Makes the pictures of the double charge in Chrome that /verdicts/ shows, with `svelte-tla check --film`. The checkout is that of the
+// Makes the pictures of the double charge in Chrome that /verdicts/ shows, with `misclick check --film`. The checkout is that of the
 // guide. Only a style sheet is added to it, so that it looks as on the first page. This needs what outputs.mjs needs.
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
@@ -18,7 +18,7 @@ import { join } from 'node:path';
 
 const here = import.meta.dirname,
 	root = join(here, '../..'),
-	at = mkdtempSync(join(tmpdir(), 'svelte-tla-film-')),
+	at = mkdtempSync(join(tmpdir(), 'misclick-film-')),
 	src = join(at, 'src'),
 	to = join(here, '../src/images/recording');
 try {
@@ -41,7 +41,7 @@ try {
 	chmodSync(chrome, 0o755);
 	const { stdout, stderr, status } = spawnSync(
 		process.execPath,
-		[join(root, 'cli/svelte-tla.mjs'), 'check', 'src/Checkout.spec.ts', '--film', 'pictures'],
+		[join(root, 'cli/misclick.mjs'), 'check', 'src/Checkout.spec.ts', '--film', 'pictures'],
 		{ cwd: at, encoding: 'utf8', env: { ...process.env, CHROME: chrome } }
 	);
 	// The style sheet must not change what is found. Only the number of states can be another, because the font loads at some time.

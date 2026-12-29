@@ -1,4 +1,4 @@
-import { always, eventually, spec, weak } from 'svelte-tla';
+import { always, eventually, spec, weak } from 'misclick';
 import Blinks from './Blinks.svelte';
 
 export default spec(Blinks, {

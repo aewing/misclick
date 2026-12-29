@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Chance from './Chance.svelte';
 
 export default spec(Chance, {

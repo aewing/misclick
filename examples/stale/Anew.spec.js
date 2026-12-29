@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Anew from './Anew.svelte';
 
 export default spec(Anew, {

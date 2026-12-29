@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import PressedRows from './PressedRows.svelte';
 
 // The rows change places while the mouse button is down.

@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Unread from './Unread.svelte';
 
 export default spec(Unread, {

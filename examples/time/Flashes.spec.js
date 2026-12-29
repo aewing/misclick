@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Flashes from './Flashes.svelte';
 
 export default spec(Flashes, {

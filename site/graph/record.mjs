@@ -10,12 +10,12 @@ import { join } from 'node:path';
 
 const here = import.meta.dirname,
 	root = join(here, '../..'),
-	at = mkdtempSync(join(tmpdir(), 'svelte-tla-graph-')),
+	at = mkdtempSync(join(tmpdir(), 'misclick-graph-')),
 	blood = execFileSync(process.execPath, [join(root, 'toolchain/get.mjs'), 'blood'], { encoding: 'utf8' }).trim(),
-	/** As cli/svelte-tla.mjs starts it. */
+	/** As cli/misclick.mjs starts it. */
 	env = { ...process.env, TZ: 'America/Los_Angeles', LANG: 'en_US.UTF-8', LC_ALL: 'en_US.UTF-8' };
 
-/** What a step is called, in the words of cli/svelte-tla.mjs, and then what happened in the same task. */
+/** What a step is called, in the words of cli/misclick.mjs, and then what happened in the same task. */
 function told(step) {
 	const key = (name) => name.replace(/ $/, 'Space'),
 		say = {

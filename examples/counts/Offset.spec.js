@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import Offset from './Offset.svelte';
 
 export default spec(Offset, {

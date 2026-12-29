@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/Menu.spec.ts
+$ npx misclick check src/Menu.spec.ts
 ✗ Violated  src/Menu.spec.ts
 
   ✗ left behind: a listener for keydown on the window

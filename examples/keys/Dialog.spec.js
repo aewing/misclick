@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Dialog from './Dialog.svelte';
 
 export default spec(Dialog, {

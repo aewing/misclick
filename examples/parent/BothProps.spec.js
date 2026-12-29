@@ -1,4 +1,4 @@
-import { any, spec } from 'svelte-tla';
+import { any, spec } from 'misclick';
 import BothProps from './BothProps.svelte';
 
 export default spec(BothProps, {

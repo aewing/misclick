@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Loses from './Loses.svelte';
 
 export default spec(Loses, {

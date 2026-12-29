@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Apart from './Apart.svelte';
 
 export default spec(Apart, {

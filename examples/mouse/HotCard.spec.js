@@ -1,4 +1,4 @@
-import { leadsTo, spec } from 'svelte-tla';
+import { leadsTo, spec } from 'misclick';
 import HotCard from './HotCard.svelte';
 
 // After a click the browser always looks at the next frame, and the mouse leaves the card.

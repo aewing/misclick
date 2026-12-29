@@ -1,10 +1,10 @@
-# Svelte TLA
+# Misclick
 
-**Formal verification for Svelte.** Write down what must always be true of a component. `svelte-tla check` tries every order of
+**Formal verification for Svelte.** Write down what must always be true of a component. `misclick check` tries every order of
 clicks, keys, replies, timers and prop changes, on Svelte's own compiler and runtime. You get `Verified`, or the exact steps
 that break your rule, played back in Chrome.
 
-Documentation: <https://aewing.github.io/svelte-tla/>
+Documentation: <https://misclick.vibes.dev/>
 
 ## A bug it finds
 
@@ -25,7 +25,7 @@ async function pay() {
 The rule: a customer is never charged twice.
 
 ```ts
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import Checkout from './Checkout.svelte';
 
 export default spec(Checkout, {
@@ -57,7 +57,7 @@ export default spec(Checkout, {
 ```
 
 ```
-$ npx svelte-tla check src/Checkout.spec.ts
+$ npx misclick check src/Checkout.spec.ts
 ✗ Violated  src/Checkout.spec.ts
 
   ✗ neverChargedTwice
@@ -75,12 +75,12 @@ The first payment went through and only its answer was lost. The page offers "Pa
 
 ![The states of the checkout as dots, and the way to the one in which the customer is charged twice](site/src/images/share.png)
 
-On the [first page of the documentation](https://aewing.github.io/svelte-tla/) you can run this search and try the checkout yourself.
+On the [first page of the documentation](https://misclick.vibes.dev/) you can run this search and try the checkout yourself.
 
 Give the order a number, stop it from changing once it was sent, and check again:
 
 ```
-$ npx svelte-tla check src/Fixed.spec.ts
+$ npx misclick check src/Fixed.spec.ts
 ✓ Verified  src/Fixed.spec.ts
 
   ✓ neverChargedTwice
@@ -104,12 +104,12 @@ The buggy checkout is in [examples/guide](examples/guide), and the fixed one in 
 In your project:
 
 ```sh
-npm install -D https://github.com/aewing/svelte-tla/releases/latest/download/svelte-tla.tgz
+npm install -D https://github.com/aewing/misclick/releases/latest/download/misclick.tgz
 ```
 
 It runs on Linux (x86-64 and ARM) and on Macs with Apple silicon, with Node 22.13 or later and Svelte 5.56 or later. The tests were
-run with Svelte 5.56.0 to 5.63.0. A newer one is taken as well, and then the result says that it was not tested. The package is not on npm:
-`svelte-tla` there is somebody else's. To build it from source: `npm ci --prefix front && node toolchain/pack.mjs .`, with Clang 16 or later.
+run with Svelte 5.56.0 to 5.63.0. A newer one is taken as well, and then the result says that it was not tested. It is not on
+npm yet. Version 0.1 was called `svelte-tla`. To build it from source: `npm ci --prefix front && node toolchain/pack.mjs .`, with Clang 16 or later.
 
 SvelteKit 3 is tested. SvelteKit 2 also works, tried by hand.
 With Chrome or Chromium installed, a bug that it finds is played back there. A bug that only happens where Firefox and Safari differ from

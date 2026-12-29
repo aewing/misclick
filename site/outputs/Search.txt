@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/Search.spec.ts
+$ npx misclick check src/Search.spec.ts
 ✗ Violated  src/Search.spec.ts
 
   ✗ showsWhatWasTyped

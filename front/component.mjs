@@ -12,10 +12,10 @@ import { is_taken, tested } from './versions.mjs';
 
 /** Modules of Svelte that it does not export, for front/check/again.js. */
 const inside = {
-	'svelte-tla:runtime': 'runtime.js',
-	'svelte-tla:batch': 'reactivity/batch.js',
-	'svelte-tla:constants': 'constants.js',
-	'svelte-tla:context': 'context.js'
+	'misclick:runtime': 'runtime.js',
+	'misclick:batch': 'reactivity/batch.js',
+	'misclick:constants': 'constants.js',
+	'misclick:context': 'context.js'
 };
 /** Files that Vite puts beside the programs. */
 const assets =
@@ -39,8 +39,8 @@ export class ComponentCheck {
 		this.skip = skip;
 		this.root = root;
 		this.spec = resolve(root, spec);
-		this.entry = join(root, 'svelte-tla:entry');
-		this.props = join(root, 'svelte-tla:props.svelte.js');
+		this.entry = join(root, 'misclick:entry');
+		this.props = join(root, 'misclick:props.svelte.js');
 		this.resolver = new Resolver({ conditions: ['svelte', 'browser', 'import', 'module', 'production'] });
 		const require = createRequire(this.spec);
 		// Required, because the engine waits for each answer.
@@ -115,12 +115,12 @@ export class ComponentCheck {
 		// SvelteKit, as it is in a browser after a build.
 		if (/^\$app\/env(ironment)?$/.test(name)) return join(import.meta.dirname, 'check/app-environment.js');
 		if (/^\$(app|env)\//.test(name)) throw refused(`${name}, which needs SvelteKit around it`);
-		if (name === 'svelte-tla:props') return this.props;
-		if (name === 'svelte-tla') return join(import.meta.dirname, 'check/svelte-tla.js');
-		if (name === 'svelte-tla:again') return join(import.meta.dirname, 'check/again.js');
+		if (name === 'misclick:props') return this.props;
+		if (name === 'misclick') return join(import.meta.dirname, 'check/misclick.js');
+		if (name === 'misclick:again') return join(import.meta.dirname, 'check/again.js');
 		// Svelte's own are behind these two, which add what front/check/again.js needs to know.
-		if (name === 'svelte-tla:client') return this.resolver.resolve('svelte/internal/client', this.spec);
-		if (name === 'svelte-tla:svelte') return this.resolver.resolve('svelte', this.spec);
+		if (name === 'misclick:client') return this.resolver.resolve('svelte/internal/client', this.spec);
+		if (name === 'misclick:svelte') return this.resolver.resolve('svelte', this.spec);
 		if (name === 'svelte/internal/client') return join(import.meta.dirname, 'check/client.js');
 		if (name === 'svelte') return join(import.meta.dirname, 'check/svelte.js');
 		if (inside[name] !== undefined)
@@ -149,7 +149,7 @@ export class ComponentCheck {
 	}
 	source(path, kind) {
 		if (path === this.entry)
-			return `import { mount, unmount } from 'svelte'; import cell from 'svelte-tla:props'; import { noted, not_sure, out_of_date, taken } from 'svelte-tla:again'; import { active_effect } from 'svelte-tla:runtime'; import spec from ${JSON.stringify(this.spec)}; globalThis.__svelte_tla_begin(spec, (component, options) => mount(noted(component, () => active_effect), options), taken(unmount), cell, ${JSON.stringify(this.skip)}, out_of_date, not_sure, ${JSON.stringify(this.plugins)});`;
+			return `import { mount, unmount } from 'svelte'; import cell from 'misclick:props'; import { noted, not_sure, out_of_date, taken } from 'misclick:again'; import { active_effect } from 'misclick:runtime'; import spec from ${JSON.stringify(this.spec)}; globalThis.__misclick_begin(spec, (component, options) => mount(noted(component, () => active_effect), options), taken(unmount), cell, ${JSON.stringify(this.skip)}, out_of_date, not_sure, ${JSON.stringify(this.plugins)});`;
 		// What the parent gives and may change. The component gets it as from a parent written in Svelte that does not bind it.
 		if (path === this.props)
 			return this.compiler.compileModule(
@@ -232,10 +232,10 @@ export class ComponentCheck {
 			code = this.compile(path, text);
 		const all =
 			path === this.checked()
-				? `${this.with_reads(path, text, code)}\nglobalThis.__svelte_tla_takes = ${JSON.stringify(this.props_of(path, text))};`
+				? `${this.with_reads(path, text, code)}\nglobalThis.__misclick_takes = ${JSON.stringify(this.props_of(path, text))};`
 				: code;
 		// Only then it makes a difference how the parent takes a component away.
-		return /\$\.transition\(/.test(code) ? `${all}\nglobalThis.__svelte_tla_moves = true;` : all;
+		return /\$\.transition\(/.test(code) ? `${all}\nglobalThis.__misclick_moves = true;` : all;
 	}
 	/** The component that the spec is about: what it gives to spec(). */
 	checked() {
@@ -265,7 +265,7 @@ export class ComponentCheck {
 	with_reads(path, text, code) {
 		const names = this.variables(path, text);
 		if (names.length === 0) return code;
-		const mark = '$$svelte_tla_reads'.replaceAll('$', '_'),
+		const mark = '$$misclick_reads'.replaceAll('$', '_'),
 			end = this.compiler.parse(text, { modern: true, filename: path }).instance?.content.end,
 			more = `\nconst ${mark} = { ${names.map((n) => `${n}: () => ${n}`).join(', ')} };\n`,
 			// One that only has a script for its module gets one for itself.
@@ -290,7 +290,7 @@ export class ComponentCheck {
 		if (!same(theirs.list.toSpliced(at, 1), ours.list))
 			throw refused('state: this component compiles in another way when its variables are read');
 		const place = at === 0 ? ours.start : ours.list[at - 1].end;
-		return `${code.slice(0, place)}\nglobalThis.__svelte_tla_reads?.(${other.slice(reads.declarations[0].init.start, reads.declarations[0].init.end)});${code.slice(place)}`;
+		return `${code.slice(0, place)}\nglobalThis.__misclick_reads?.(${other.slice(reads.declarations[0].init.start, reads.declarations[0].init.end)});${code.slice(place)}`;
 	}
 	/** The names of the variables in the scripts of a component. */
 	variables(path, text) {

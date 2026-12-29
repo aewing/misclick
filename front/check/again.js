@@ -3,10 +3,10 @@
 // only counts if the markup comes to something else. Nothing is rendered again, except that template effects, which only write
 // texts and attributes, run once more. The engine asks this on a copy of a state, and the
 // replay at the end. It knows how Svelte works inside (front/versions.mjs).
-import { untrack } from 'svelte-tla:runtime';
-import { flushSync } from 'svelte-tla:batch';
-import * as flags from 'svelte-tla:constants';
-import { component_context, set_component_context } from 'svelte-tla:context';
+import { untrack } from 'misclick:runtime';
+import { flushSync } from 'misclick:batch';
+import * as flags from 'misclick:constants';
+import { component_context, set_component_context } from 'misclick:context';
 
 /** What a part read last, if that is not known. */
 export const UNKNOWN = Symbol('unknown');
@@ -263,12 +263,12 @@ function find_old(allowed) {
 		}
 	};
 	const visit = (effect) => {
-		parts.push(...(effect.svelte_tla ?? []));
+		parts.push(...(effect.misclick ?? []));
 		for (let e = effect.first; e !== null; e = e.next) {
 			// What is on its way out stays as it was.
 			if ((e.f & (flags.DESTROYED | flags.INERT)) !== 0) continue;
 			// An effect of the program is no part of the page.
-			if ((e.f & flags.EFFECT) === 0 && e.svelte_tla_own !== true) deriveds(e.deps);
+			if ((e.f & flags.EFFECT) === 0 && e.misclick_own !== true) deriveds(e.deps);
 			visit(e);
 		}
 	};

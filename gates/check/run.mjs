@@ -1108,7 +1108,7 @@ async function run(want, more, spec = join(examples, want.spec)) {
 	const { stdout, stderr, status } = await new Promise((done) => {
 		const child = execFile(
 			process.execPath,
-			[join(import.meta.dirname, '../../cli/svelte-tla.mjs'), 'check', spec, '--json', '--states', `${want.states ?? 20000}`],
+			[join(import.meta.dirname, '../../cli/misclick.mjs'), 'check', spec, '--json', '--states', `${want.states ?? 20000}`],
 			{ maxBuffer: 1 << 28, env: { ...process.env, WITHOUT: '', ...more } },
 			(_, stdout, stderr) => done({ stdout, stderr, status: child.exitCode })
 		);

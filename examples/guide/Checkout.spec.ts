@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import Checkout from './Checkout.svelte';
 
 export default spec(Checkout, {

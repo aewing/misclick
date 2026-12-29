@@ -1,6 +1,6 @@
 # Site
 
-The documentation site, <https://aewing.github.io/svelte-tla/>. Every change on `main` is published by
+The documentation site, <https://misclick.vibes.dev/>. Every change on `main` is published by
 [`site.yml`](../.github/workflows/site.yml).
 
 It is built with [Eleventy](https://www.11ty.dev), because that writes plain HTML from Markdown. Shiki colours the code during the
@@ -10,7 +10,7 @@ build, and the fonts are copied from npm packages. All of it can be read without
 - `explorer.js`, on the first page: the search of the checkout, state by state, and then the steps of the bug.
 - `recording.js`, on the page “Understanding results”: plays the pictures of the bug in Chrome.
 - `try.js`, on the first page, loaded when somebody scrolls near it: `examples/guide/Checkout.svelte` itself, compiled with the Svelte
-  that is pinned in `package.json`. Keep that at the version that Svelte TLA supports.
+  that is pinned in `package.json`. Keep that at the version that Misclick supports.
 
 ```sh
 cd site
@@ -25,11 +25,11 @@ npm run format
 The tests in `browser.test.mjs` need the path of Chrome in `CHROME`. Without it they are skipped, except in CI. `explorer.js` starts as
 soon as most of the drawing is in the window.
 
-To build it for another folder than `/`, as GitHub Pages needs:
+GitHub Pages publishes it at the root of its own domain. To build it for another folder than `/`:
 
 ```sh
-BASE=/svelte-tla/ npm run build
-npm run check _site /svelte-tla/
+BASE=/misclick/ npm run build
+npm run check _site /misclick/
 ```
 
 ## The drawings
@@ -58,7 +58,7 @@ The pictures of the bug in Chrome are made by `node recording/record.mjs`, with 
 - `{% changed "guide/SearchFixed.svelte", "guide/Search.svelte", "src/SearchFixed.svelte" %}` shows a file with the lines marked that are not in the other one.
 - Commands in a block marked `sh together` are copied as one line, joined with `&&`.
 - `<div class="fold">` around a listing on the first page folds it on small screens. Without JavaScript it is open.
-- What `svelte-tla check` prints is in `outputs/`: `{% output "Search" %}` shows it. `node outputs.mjs` runs the checks again. Do that
+- What `misclick check` prints is in `outputs/`: `{% output "Search" %}` shows it. `node outputs.mjs` runs the checks again. Do that
   when an example or the output changes. It says at its top what it needs.
 - `src/_data/events.js` has the events that a check brings about. A test compares it with the engine.
 - Limits are on the page "What is supported". The other pages link to it.

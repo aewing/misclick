@@ -1,4 +1,4 @@
-import { always, leadsTo, spec } from 'svelte-tla';
+import { always, leadsTo, spec } from 'misclick';
 import Counter from './Counter.svelte';
 
 const zero = ({ state }) => state.n === 0;

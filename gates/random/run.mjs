@@ -11,7 +11,7 @@ import { program } from './program.mjs';
 const { values } = parseArgs({
 	options: { seed: { type: 'string', default: '1' }, count: { type: 'string', default: '2000' }, keep: { type: 'string' } }
 });
-const dir = mkdtempSync(join(tmpdir(), 'svelte-tla-random-')),
+const dir = mkdtempSync(join(tmpdir(), 'misclick-random-')),
 	jobs = [],
 	first = +values.seed;
 if (values.keep) mkdirSync(values.keep, { recursive: true });

@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import FadesAway from './FadesAway.svelte';
 
 // After the click nothing waits but the animation, which has to start by itself. At its end the mouse can go to what was below.

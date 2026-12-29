@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Between from './Between.svelte';
 
 export default spec(Between, {

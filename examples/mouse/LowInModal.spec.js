@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import LowInModal from './LowInModal.svelte';
 
 // The button is in the lower half of the window.

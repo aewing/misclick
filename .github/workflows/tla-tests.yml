@@ -1,7 +1,7 @@
 name: TLA+ tests
 
 # Asks TLC, the reference model checker, about every model in the list. The committed answers have to be the same.
-# This records and checks the list. It says nothing about Svelte TLA.
+# This records and checks the list. It says nothing about Misclick.
 on:
   pull_request:
     paths: ['gates/tla/**', 'toolchain/**', '.github/workflows/tla-tests.yml']
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SVELTE_TLA_CACHE: ${{ github.workspace }}/.cache
+  MISCLICK_CACHE: ${{ github.workspace }}/.cache
 
 jobs:
   tlc:

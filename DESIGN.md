@@ -1,6 +1,6 @@
-# Svelte TLA: V1 design and work plan
+# Misclick: V1 design and work plan
 
-Svelte TLA proves things about Svelte components. You give it a component and the
+Misclick proves things about Svelte components. You give it a component and the
 properties that must always hold. It either proves them, shows you the exact clicks
 and replies that break them, or says plainly why it cannot decide.
 
@@ -835,7 +835,7 @@ A certificate is the list of shapes and conditions, plus one checked proof for e
 
 ```ts
 // Checkout.spec.ts
-import { spec, settles, leadsTo, weak } from 'svelte-tla';
+import { spec, settles, leadsTo, weak } from 'misclick';
 import Checkout from './Checkout.svelte';
 
 export default spec(Checkout, {
@@ -879,7 +879,7 @@ server does is then an assumption, and the report prints it.
   value can recompute it. Observing a component therefore cannot change it. Reads made by specs
   count as uses under section 7.2.
 
-| TLA+ | Svelte TLA |
+| TLA+ | Misclick |
 |---|---|
 | `[]P`, `<>P`, `P ~> Q` | `always`, `eventually`, `leadsTo` |
 | `x'`, `[A]_v`, `UNCHANGED` | `steps: (before, after)`, `unchanged` |

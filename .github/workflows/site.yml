@@ -47,9 +47,10 @@ jobs:
       - run: npx prettier --check .
       # Some tests use the pages in Chrome.
       - run: CHROME="$(node ../toolchain/get.mjs chrome)/chrome-linux64/chrome" npm test
+      # Below a folder, as somebody else may publish it, and then as it is published here.
+      - run: npm run build && npm run check _site /misclick/
+        env: { BASE: /misclick/ }
       - run: npm run build && npm run check
-      - run: npm run build && npm run check _site /svelte-tla/
-        env: { BASE: /svelte-tla/ }
       - if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with: { path: site/_site }

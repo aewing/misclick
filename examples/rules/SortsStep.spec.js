@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Sorts from './Sorts.svelte';
 
 export default spec(Sorts, {

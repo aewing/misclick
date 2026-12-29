@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/Counter.spec.ts --states 500
+$ npx misclick check src/Counter.spec.ts --states 500
 Incomplete  src/Counter.spec.ts
 
   there are more than 500 states

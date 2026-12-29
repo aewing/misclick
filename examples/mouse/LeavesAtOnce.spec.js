@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import LeavesAtOnce from './LeavesAtOnce.svelte';
 
 // The card is gone as soon as the mouse is on it, so nobody can ask where it was.

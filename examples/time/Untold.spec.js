@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Untold from './Untold.svelte';
 
 export default spec(Untold, {

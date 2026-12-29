@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Clocks from './Clocks.svelte';
 
 export default spec(Clocks, {

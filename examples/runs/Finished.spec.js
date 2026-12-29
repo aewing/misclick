@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import Finished from './Finished.svelte';
 
 export default spec(Finished, {

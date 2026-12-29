@@ -166,7 +166,7 @@ test('test262 headers are read in every shape they come in', () => {
 });
 
 test('no gate passes while the parts it tests are missing', () => {
-	const r = run([], { SVELTE_TLA_ENGINE: join(dir, 'missing') });
+	const r = run([], { MISCLICK_ENGINE: join(dir, 'missing') });
 	assert.equal(r.status, 1);
 	assert.match(r.stdout, /^0 of 25 gates pass$/m);
 	assert.doesNotMatch(r.stdout, /^done/m);
@@ -195,7 +195,7 @@ const liars = {
 };
 for (const [name, body] of Object.entries(liars)) {
 	test(`no gate passes with an engine that ${name}`, () => {
-		const r = run(['4', '5', '--part', '7/400'], { SVELTE_TLA_ENGINE: fake(name.replaceAll(' ', '-'), body) });
+		const r = run(['4', '5', '--part', '7/400'], { MISCLICK_ENGINE: fake(name.replaceAll(' ', '-'), body) });
 		assert.equal(r.status, 1);
 		assert.match(r.stdout, /^0 of 2 gates pass/m);
 		assert.match(r.stdout, /^NOT DONE {4}4 .*\n(.*\n)*NOT DONE {4}5 /m);
@@ -274,7 +274,7 @@ test('the Svelte list holds planted mistakes in every setting, and the gate fail
 		`const all = new Map(JSON.parse(require('node:fs').readFileSync(${JSON.stringify(join(dir, 'answers.json'))}, 'utf8'))); for (const j of jobs) say(j, all.get(j.id));`
 	);
 	writeFileSync(join(dir, 'answers.json'), JSON.stringify(asked.map((t) => [t.id, answer(t)])));
-	const best = run(['10'], { SVELTE_TLA_ENGINE: right });
+	const best = run(['10'], { MISCLICK_ENGINE: right });
 	assert.equal(best.status, 1);
 	assert.equal(wrong(best.stdout), 0, best.stdout.slice(0, 500));
 	for (const [name, answer] of Object.entries({
@@ -283,7 +283,7 @@ test('the Svelte list holds planted mistakes in every setting, and the gate fail
 		'svelte-throws': '{ end: "threw", error: "AssertionError" }',
 		'svelte-refuses': '{ end: "refused", error: "eval" }'
 	})) {
-		const r = run(['10'], { SVELTE_TLA_ENGINE: fake(name, `for (const j of jobs) say(j, ${answer});`) });
+		const r = run(['10'], { MISCLICK_ENGINE: fake(name, `for (const j of jobs) say(j, ${answer});`) });
 		assert.equal(r.status, 1, name);
 		assert.ok(wrong(r.stdout) > 10000, `${name}: ${r.stdout.slice(0, 300)}`);
 	}
@@ -435,7 +435,7 @@ for (const [name, body] of Object.entries({
 		'for (const j of jobs) say(j, { printed: [/gate_print\\("(\\w+)"/.exec(require("node:fs").readFileSync(j.replace["/resources/testharnessreport.js"], "utf8"))?.[1] + JSON.stringify({ harness: 0, tests: [] })] });'
 })) {
 	test(`no page gate passes with an engine that ${name}`, () => {
-		const r = run(['7', '8', '9', '--part', '3/40'], { SVELTE_TLA_ENGINE: fake(`page-${name.replaceAll(' ', '-')}`, body) });
+		const r = run(['7', '8', '9', '--part', '3/40'], { MISCLICK_ENGINE: fake(`page-${name.replaceAll(' ', '-')}`, body) });
 		assert.equal(r.status, 1);
 		assert.match(r.stdout, /^0 of 3 gates pass/m);
 		const counts = [...r.stdout.matchAll(/, (\d+) not$/gm)].map((m) => +m[1]);
@@ -631,7 +631,7 @@ for (const [name, said] of Object.entries({
 })) {
 	test(`no TLA+ gate passes with an engine that ${name}`, () => {
 		const r = run(['16', '17'], {
-			SVELTE_TLA_ENGINE: fake(`tla-${name.replaceAll(' ', '-')}`, `for (const j of jobs) say(j, ${said});`)
+			MISCLICK_ENGINE: fake(`tla-${name.replaceAll(' ', '-')}`, `for (const j of jobs) say(j, ${said});`)
 		});
 		assert.equal(r.status, 1);
 		const counts = [...r.stdout.matchAll(/, (\d+) not$/gm)].map((m) => +m[1]);
@@ -703,7 +703,7 @@ for (const after of [0.1, 0.3, 0.5, 1.5])
 
 test(
 	'the committed engine is not taken for more than it is',
-	{ skip: !process.env.SVELTE_TLA_ENGINE && 'set SVELTE_TLA_ENGINE' },
+	{ skip: !process.env.MISCLICK_ENGINE && 'set MISCLICK_ENGINE' },
 	() => {
 		// It has nothing for item 17 yet.
 		const none = run(['17', '--part', '7/400']);
@@ -736,10 +736,10 @@ test('a run that needs tail calls has to overflow the stack in the own engine', 
 
 test(
 	'an engine whose front end cannot start says so, and at once',
-	{ skip: !process.env.SVELTE_TLA_ENGINE && 'set SVELTE_TLA_ENGINE' },
+	{ skip: !process.env.MISCLICK_ENGINE && 'set MISCLICK_ENGINE' },
 	() => {
 		const root = join(dir, 'no-front-end'),
-			engine = dirname(process.env.SVELTE_TLA_ENGINE);
+			engine = dirname(process.env.MISCLICK_ENGINE);
 		for (const part of ['engine', 'lib', 'page', 'data'])
 			cpSync(join(engine, part), join(root, 'engine', part), { recursive: true });
 		cpSync(join(engine, '../front'), join(root, 'front'), { recursive: true, filter: (f) => !f.includes('node_modules') });

@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/Comments.spec.ts
+$ npx misclick check src/Comments.spec.ts
 ✗ Violated  src/Comments.spec.ts
 
   ✗ not caught: TypeError: Cannot set properties of null (setting 'scrollTop')

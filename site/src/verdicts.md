@@ -11,7 +11,7 @@ description: What Verified, Violated, Refused, Incomplete and Tool fault mean, a
 | {% verdict "Violated" %}   | These steps break a rule                                                    | 1         |
 | {% verdict "Refused" %}    | The component or the spec uses something that is not supported. It is named | 2         |
 | {% verdict "Incomplete" %} | Nothing is wrong in what was tried, but not everything was tried            | 3         |
-| {% verdict "Tool fault" %} | Chrome did something else, so this is a bug in Svelte TLA. Please report it | 4         |
+| {% verdict "Tool fault" %} | Chrome did something else, so this is a bug in Misclick. Please report it   | 4         |
 
 If the command itself is wrong, nothing is checked, and the exit code is 5. That is so for an unknown option, a file that is not there or is no spec, `--states 0`, or a `CHROME` that does not name a program.
 
@@ -48,7 +48,7 @@ If Chrome is installed, the bug is played back in it. The line on Chrome says th
 To see it, add `--film`. It saves a picture of each step in Chrome:
 
 ```sh
-npx svelte-tla check src/Quantity.spec.ts --film pictures
+npx misclick check src/Quantity.spec.ts --film pictures
 ```
 
 This is the double charge from the [first page](/). The pictures were taken in Chrome with `--film`. The checkout is the same, with a style sheet added:

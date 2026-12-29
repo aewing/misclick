@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import RowRemoved from './RowRemoved.svelte';
 
 // The mouse never leaves a row that goes away. The next frame puts it on another row, and then the mistake is gone.

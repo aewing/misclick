@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import HelpStays from './HelpStays.svelte';
 
 // The button goes, but the mouse is still on the group, so the help stays.

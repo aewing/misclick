@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Folded from './Folded.svelte';
 
 export default spec(Folded, {

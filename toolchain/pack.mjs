@@ -31,7 +31,7 @@ if (process.argv.includes('--engine')) {
 	console.log(join(to, own));
 	process.exit();
 }
-const at = mkdtempSync(join(tmpdir(), 'svelte-tla-pack-'));
+const at = mkdtempSync(join(tmpdir(), 'misclick-pack-'));
 try {
 	for (const path of ['cli', 'front', 'engine/lib', 'engine/page', 'engine/check', 'engine/data', 'LICENSE'])
 		cpSync(join(root, path), join(at, path), {
@@ -49,16 +49,15 @@ try {
 		join(at, 'package.json'),
 		JSON.stringify(
 			{
-				name: 'svelte-tla',
+				name: 'misclick',
 				version,
 				description: 'Formal verification for Svelte components',
 				type: 'module',
 				license: 'MIT',
-				repository: 'github:aewing/svelte-tla',
-				homepage: 'https://aewing.github.io/svelte-tla/',
-				private: true,
-				bin: { 'svelte-tla': './cli/svelte-tla.mjs' },
-				exports: { '.': { types: './cli/svelte-tla.d.ts', default: './front/check/svelte-tla.js' } },
+				repository: 'github:aewing/misclick',
+				homepage: 'https://misclick.vibes.dev/',
+				bin: { misclick: './cli/misclick.mjs' },
+				exports: { '.': { types: './cli/misclick.d.ts', default: './front/check/misclick.js' } },
 				// No `os`: others who work on the project can have a computer that it does not run on, and still have to install the rest.
 				engines: { node: '>=22.13' },
 				peerDependencies: { svelte: `>=${tested.first} <6` },

@@ -2,7 +2,7 @@
 // Answers the engine's questions about the world outside. Each connection is one question. Its first line says what kind it
 // is, and the rest is what it is about. A program that cannot be answered gets nothing back. This process ends when the
 // engine, PID, has, or when the engine has removed the socket.
-// It ends the engine when the command that started it, SVELTE_TLA_CLI, is gone.
+// It ends the engine when the command that started it, MISCLICK_CLI, is gone.
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { image_of } from './parse.mjs';
@@ -58,7 +58,7 @@ const goes_on = (id) => {
 			return false;
 		}
 	},
-	cli = process.env.SVELTE_TLA_CLI;
+	cli = process.env.MISCLICK_CLI;
 setInterval(() => {
 	// Nobody waits for the result any more.
 	if (cli && !goes_on(cli) && goes_on(pid)) process.kill(+pid);

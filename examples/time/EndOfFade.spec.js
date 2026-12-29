@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import EndOfFade from './EndOfFade.svelte';
 
 export default spec(EndOfFade, { never: ['keys', 'unmounts'], invariants: { stays: ({ state }) => !state.ended } });

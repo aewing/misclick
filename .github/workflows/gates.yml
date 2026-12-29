@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SVELTE_TLA_CACHE: ${{ github.workspace }}/.cache
+  MISCLICK_CACHE: ${{ github.workspace }}/.cache
 
 jobs:
   # The gates themselves: they must fail for engines that are missing, lie, or refuse what they should run.
@@ -40,7 +40,7 @@ jobs:
           (cd front && npm ci --ignore-scripts)
           cd engine && $(node ../toolchain/get.mjs blood)/blood build --release
       - run: node gates/selftest.mjs
-        env: { SVELTE_TLA_ENGINE: '${{ github.workspace }}/engine/engine' }
+        env: { MISCLICK_ENGINE: '${{ github.workspace }}/engine/engine' }
 
   format:
     name: The JavaScript is formatted
@@ -54,7 +54,7 @@ jobs:
       - working-directory: toolchain/format
         run: npm ci --ignore-scripts && npm run check
 
-  # Svelte TLA's own engine and the pinned Chrome say the same about the pages in gates/same, and it does the same as
+  # Misclick's own engine and the pinned Chrome say the same about the pages in gates/same, and it does the same as
   # Node's V8 with random programs.
   same:
     name: Engine and Chrome say the same
@@ -112,9 +112,9 @@ jobs:
         if: matrix.part == '0/3'
         run: STATES=1 node gates/same/run.mjs
 
-  # A real engine passes the same tests, apart from differences listed one by one. So when Svelte TLA's own engine fails,
+  # A real engine passes the same tests, apart from differences listed one by one. So when Misclick's own engine fails,
   # the fault is in that engine and not in the gate. Results can depend on the processor, so both kinds are used.
-  # These jobs test the gates. They say nothing about Svelte TLA.
+  # These jobs test the gates. They say nothing about Misclick.
   reference:
     name: Gate check with V8, item ${{ matrix.item }} part ${{ matrix.part }}, ${{ matrix.arch }}
     runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
@@ -133,7 +133,7 @@ jobs:
       - run: node toolchain/get.mjs test262
       - run: node gates/run.mjs ${{ matrix.item }} --engine v8 --part ${{ matrix.part }}
 
-  # The items listed in gates/done.json, run in full with Svelte TLA's own engine. This is the job that says what works.
+  # The items listed in gates/done.json, run in full with Misclick's own engine. This is the job that says what works.
   claimed:
     name: Items claimed done, ${{ matrix.arch }}
     runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}

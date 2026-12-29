@@ -1,4 +1,4 @@
-// What a spec imports from 'svelte-tla'.
+// What a spec imports from 'misclick'.
 
 const declares = (how, values) => ({ declares: how, values });
 /** A component, and what is declared about it. */

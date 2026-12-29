@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Alone from './Alone.svelte';
 
 export default spec(Alone, {

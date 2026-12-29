@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Steps from './Steps.svelte';
 
 export default spec(Steps, {

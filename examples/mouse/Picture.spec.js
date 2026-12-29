@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Picture from './Picture.svelte';
 
 export default spec(Picture, {

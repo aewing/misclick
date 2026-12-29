@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Resets from './Resets.svelte';
 
 export default spec(Resets, {

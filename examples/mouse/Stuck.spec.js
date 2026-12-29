@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Stuck from './Stuck.svelte';
 
 export default spec(Stuck, {

@@ -1,5 +1,5 @@
-// Runs the jobs of judge.mjs in real Chrome, which gets the same files as Svelte TLA's own engine and no server beyond
-// them. It shows that the gate can be passed. It says nothing about Svelte TLA.
+// Runs the jobs of judge.mjs in real Chrome, which gets the same files as Misclick's own engine and no server beyond
+// them. It shows that the gate can be passed. It says nothing about Misclick.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -31,7 +31,7 @@ export const types = {
 
 /** A certificate for this run only. Chrome is told not to check it. */
 function certificate() {
-	const dir = mkdtempSync(join(tmpdir(), 'svelte-tla-key-')),
+	const dir = mkdtempSync(join(tmpdir(), 'misclick-key-')),
 		at = (f) => join(dir, f);
 	try {
 		execFileSync(

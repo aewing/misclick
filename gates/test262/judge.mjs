@@ -207,7 +207,7 @@ export function read_answers(answers, jobs) {
 
 /** The standard has tail calls, and no Chrome does. An engine that had them would find nothing wrong with a component that
  *  overflows the stack in Chrome. So the runs that V8 cannot pass for want of them have to overflow it here too.
- *  `must_refuse` is set for Svelte TLA's own engine. */
+ *  `must_refuse` is set for Misclick's own engine. */
 const overflow = 'fail: RangeError: Maximum call stack size exceeded';
 const without_tail_calls = new Set(
 	JSON.parse(readFileSync(join(import.meta.dirname, 'v8-known.json'), 'utf8'))['V8 has no tail calls']

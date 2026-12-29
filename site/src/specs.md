@@ -1,12 +1,12 @@
 ---
 title: Writing specs
-description: "A guide to the spec language of Svelte TLA: props, invariants, ghost variables, steps, temporal rules, typing, and how to keep a search small."
+description: "A guide to the spec language of Misclick: props, invariants, ghost variables, steps, temporal rules, typing, and how to keep a search small."
 ---
 
 <p class="lead">A spec is a TypeScript or JavaScript file next to your component. It says what the outside world may do, and what must always be true.</p>
 
 ```ts title="src/Name.spec.ts"
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Name from './Name.svelte';
 
 export default spec(Name, {
@@ -213,4 +213,4 @@ Small values help too. Three items in a list usually show the same bugs as thirt
 
 Rules get a copy of the state, so they cannot change the component. They can read values, objects, lists, `Map` and `Set`. An element or a function cannot be compared in `steps` and is refused there.
 
-Reading a variable that the component does not have is refused too. All types are in [svelte-tla.d.ts](repo:cli/svelte-tla.d.ts), so your editor completes the names of the parts.
+Reading a variable that the component does not have is refused too. All types are in [misclick.d.ts](repo:cli/misclick.d.ts), so your editor completes the names of the parts.

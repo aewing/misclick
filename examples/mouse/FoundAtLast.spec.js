@@ -1,4 +1,4 @@
-import { leadsTo, spec, weak } from 'svelte-tla';
+import { leadsTo, spec, weak } from 'misclick';
 import FoundAtLast from './FoundAtLast.svelte';
 
 // Chrome always finds the button here. That it does so in one window is no proof, so this is not verified.

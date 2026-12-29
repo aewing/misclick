@@ -1,4 +1,4 @@
-import { eventually, settles, spec, weak } from 'svelte-tla';
+import { eventually, settles, spec, weak } from 'misclick';
 import Retry from './Retry.svelte';
 
 export default spec(Retry, {

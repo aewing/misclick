@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Leave from './Leave.svelte';
 
 export default spec(Leave, {

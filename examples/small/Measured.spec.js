@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Measured from './Measured.svelte';
 
 // Here Svelte asks, for the component.

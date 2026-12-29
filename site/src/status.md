@@ -1,6 +1,6 @@
 ---
 title: Status
-description: The parts of version 1.0 of Svelte TLA, and what is missing from each.
+description: The parts of version 1.0 of Misclick, and what is missing from each.
 ---
 
 <p class="lead">You can <a href="/start/">install it and check components</a> today. {% if items | signed %}{{ items | signed }}{% else %}None{% endif %} of the {{ items.length }} parts of version 1.0 {% if items | signed == 1 %}is{% elif items | signed %}are{% else %}is{% endif %} signed off yet.</p>

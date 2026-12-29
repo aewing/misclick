@@ -1,6 +1,6 @@
 ---
 title: Get started
-description: Install Svelte TLA in a Svelte project, write a first spec, find a bug and fix it.
+description: Install Misclick in a Svelte project, write a first spec, find a bug and fix it.
 ---
 
 <p class="lead">Install the tool, write a spec for a small component, find a bug in it, and fix it.</p>
@@ -10,16 +10,16 @@ description: Install Svelte TLA in a Svelte project, write a first spec, find a 
 You need Linux, or a Mac with Apple silicon, with Node 22.13 or later, and a project with Svelte 5.56 or later. A project with SvelteKit 3 works too. In the folder of your project:
 
 ```sh
-npm install -D https://github.com/aewing/svelte-tla/releases/latest/download/svelte-tla.tgz
+npm install -D https://github.com/aewing/misclick/releases/latest/download/misclick.tgz
 ```
 
 <div class="note">
 
-Install it from this address and not by its name: the package `svelte-tla` on npm belongs to somebody else.
+Install it from this address and not by its name: the package `misclick` on npm belongs to somebody else.
 
 </div>
 
-If Chrome or Chromium is installed, a bug that is found is played back in it. If yours is in an unusual place, put its path into the variable `CHROME`. `npx svelte-tla --help` lists the options.
+If Chrome or Chromium is installed, a bug that is found is played back in it. If yours is in an unusual place, put its path into the variable `CHROME`. `npx misclick --help` lists the options.
 
 ## 2. A component
 
@@ -42,7 +42,7 @@ A spec says two things: what the outside world may do, and what must always be t
 Run it:
 
 ```sh
-npx svelte-tla check src/SaveNote.spec.ts
+npx misclick check src/SaveNote.spec.ts
 ```
 
 ## 4. Read the result

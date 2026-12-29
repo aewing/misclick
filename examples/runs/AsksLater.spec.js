@@ -1,4 +1,4 @@
-import { leadsTo, settles, spec, weak } from 'svelte-tla';
+import { leadsTo, settles, spec, weak } from 'misclick';
 import AsksLater from './AsksLater.svelte';
 
 export default spec(AsksLater, {

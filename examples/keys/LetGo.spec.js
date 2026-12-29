@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import LetGo from './LetGo.svelte';
 
 export default spec(LetGo, {

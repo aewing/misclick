@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import FrameFirst from './FrameFirst.svelte';
 
 export default spec(FrameFirst, {

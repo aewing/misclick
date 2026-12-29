@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/SaveNoteFixed.spec.ts
+$ npx misclick check src/SaveNoteFixed.spec.ts
 ✓ Verified  src/SaveNoteFixed.spec.ts
 
   ✓ canTryAgainAfterAnError

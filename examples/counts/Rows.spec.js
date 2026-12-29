@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Rows from './Rows.svelte';
 
 export default spec(Rows, {

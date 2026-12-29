@@ -1,5 +1,5 @@
 // The engines a gate can be pointed at. Each is given jobs and returns answers. See the gate's judge.mjs.
-// 'product' is the only one whose result means anything about Svelte TLA. The others test the gate.
+// 'product' is the only one whose result means anything about Misclick. The others test the gate.
 import { fork, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
@@ -11,9 +11,9 @@ const root = resolve(import.meta.dirname, '..');
  *  engine which ignores zones is caught. */
 export const place = { TZ: 'America/Los_Angeles', LANG: 'en_US.UTF-8', LC_ALL: 'en_US.UTF-8' };
 
-/** Svelte TLA's own engine. It reads one job per line and writes one answer per line. `command` says of which kind. */
+/** Misclick's own engine. It reads one job per line and writes one answer per line. `command` says of which kind. */
 export function product(jobs, options, command = 'test262') {
-	const binary = process.env.SVELTE_TLA_ENGINE ?? join(root, 'engine/engine');
+	const binary = process.env.MISCLICK_ENGINE ?? join(root, 'engine/engine');
 	if (!existsSync(binary)) throw new Error(`the engine is not built: ${binary}`);
 	const child = spawnSync(binary, [command], {
 		input: jobs.map((j) => JSON.stringify(j) + '\n').join(''),

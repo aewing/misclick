@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import LaterCall from './LaterCall.svelte';
 
 export default spec(LaterCall, {

@@ -1,4 +1,4 @@
-// Builds the site into _site. BASE is the folder it is served from, such as /svelte-tla/ on GitHub Pages.
+// Builds the site into _site. BASE is the folder it is served from, such as /misclick/. Without it, the root.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { HtmlBasePlugin } from '@11ty/eleventy';
@@ -14,7 +14,7 @@ import events from './src/_data/events.js';
 import nav from './src/_data/nav.js';
 
 const root = join(import.meta.dirname, '..');
-const github = 'https://github.com/aewing/svelte-tla';
+const github = 'https://github.com/aewing/misclick';
 
 const languages = ['svelte', 'ts', 'js', 'sh', 'json'];
 const highlighter = await createHighlighter({
@@ -80,7 +80,7 @@ const scripts = (to) =>
 		format: 'esm',
 		target: 'es2022',
 		conditions: ['svelte', 'browser', 'production'],
-		banner: { js: '/* Svelte TLA, MIT licence. try.js includes the runtime of Svelte, MIT licence, (c) Svelte contributors. */' },
+		banner: { js: '/* Misclick, MIT licence. try.js includes the runtime of Svelte, MIT licence, (c) Svelte contributors. */' },
 		plugins: [
 			{
 				name: 'svelte',

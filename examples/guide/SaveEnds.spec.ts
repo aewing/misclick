@@ -1,4 +1,4 @@
-import { leadsTo, settles, spec, weak } from 'svelte-tla';
+import { leadsTo, settles, spec, weak } from 'misclick';
 import SaveNote from './SaveNote.svelte';
 
 export default spec(SaveNote, {

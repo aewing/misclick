@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import Middle from './Middle.svelte';
 
 export default spec(Middle, {

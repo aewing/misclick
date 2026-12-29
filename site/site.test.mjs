@@ -82,7 +82,7 @@ test('there is a picture of each step in Chrome, and one before', () => {
 test('the picture for shared links is there, in the size that the page says', () => {
 	const base = read('src/_includes/base.njk'),
 		said = (name) => new RegExp(`property="og:image${name}" content="([^"]+)"`).exec(base)[1],
-		picture = readFileSync(join(import.meta.dirname, 'src', said('').split('/svelte-tla/')[1]));
+		picture = readFileSync(join(import.meta.dirname, 'src', new URL(said('')).pathname));
 	assert.equal(picture.toString('latin1', 1, 4), 'PNG');
 	assert.deepEqual([picture.readUInt32BE(16), picture.readUInt32BE(20)], [+said(':width'), +said(':height')]);
 });

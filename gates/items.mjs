@@ -206,10 +206,7 @@ const refusals_reviewed = 'the committed list of pages that the engine refuses';
 
 const conformance = async ({ engine, part, parts }) => {
 	if (engine !== 'product') throw new Error('the "Svelte tests" workflow compares this gate with Svelte\'s own run');
-	const harness = join(
-		dirname(process.env.SVELTE_TLA_ENGINE ?? join(import.meta.dirname, '../engine/engine')),
-		'../front/harness'
-	);
+	const harness = join(dirname(process.env.MISCLICK_ENGINE ?? join(import.meta.dirname, '../engine/engine')), '../front/harness');
 	if (existsSync(harness) && !existsSync(join(harness, 'node_modules')))
 		throw new Error(`the packages that Svelte's tests use are missing. Run npm ci in ${harness}`);
 	const all = svelte.list().filter((_, i) => i % parts === part),

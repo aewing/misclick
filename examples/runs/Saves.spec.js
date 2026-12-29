@@ -1,4 +1,4 @@
-import { any, eventually, spec, weak } from 'svelte-tla';
+import { any, eventually, spec, weak } from 'misclick';
 import Saves from './Saves.svelte';
 
 export default spec(Saves, {

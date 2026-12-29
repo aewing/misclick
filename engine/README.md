@@ -61,7 +61,7 @@ node toolchain/get.mjs blood                                    # once
 (cd front && npm ci)                                            # once
 (cd engine && $(node ../toolchain/get.mjs blood)/blood build --release)
 engine/engine run FILE.js                                       # as in test262, print(...) shows a text
-SVELTE_TLA_ENGINE=$PWD/engine/engine node gates/run.mjs 4 --part 0/400
+MISCLICK_ENGINE=$PWD/engine/engine node gates/run.mjs 4 --part 0/400
 ```
 
 `npm ci && npm run format` in [toolchain/format](../toolchain/format) formats these and all other JavaScript here, and CI checks it.

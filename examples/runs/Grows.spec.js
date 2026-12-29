@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Grows from './Grows.svelte';
 
 export default spec(Grows, {

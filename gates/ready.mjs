@@ -37,7 +37,7 @@ const commit = git('rev-parse', 'HEAD'),
 	place = mkdtempSync(join(tmpdir(), 'ready-')),
 	tree = join(place, 'tree'),
 	install = ['ci', '--ignore-scripts', '--no-audit', '--no-fund'],
-	env = { ...process.env, CHROME: join(tool('chrome'), 'chrome-linux64/chrome'), SVELTE_TLA_ENGINE: join(tree, 'engine/engine') };
+	env = { ...process.env, CHROME: join(tool('chrome'), 'chrome-linux64/chrome'), MISCLICK_ENGINE: join(tree, 'engine/engine') };
 let wrong = 0;
 function run(name, folder, command, list, more = {}) {
 	const began = Date.now(),
@@ -91,10 +91,10 @@ try {
 		run('format', 'toolchain/format', 'npm', ['run', 'check']);
 		run('format of the site', 'site', 'npx', ['prettier', '--check', '.']);
 		run("the site's tests", 'site', 'npm', ['test']);
-		// First as it is on a machine, and then below the address that it is published at.
+		// First as it is published, and then below a folder.
 		for (const [name, more, to] of [
 			['the site has no dead links', {}, []],
-			['nor where it is published', { BASE: '/svelte-tla/' }, ['_site', '/svelte-tla/']]
+			['nor below a folder', { BASE: '/misclick/' }, ['_site', '/misclick/']]
 		])
 			run(name, 'site', 'sh', ['-c', `npm run build && npm run check -- ${to.join(' ')}`], more);
 		gate('the gates fail for unbuilt parts', ['gates/selftest.mjs']);
