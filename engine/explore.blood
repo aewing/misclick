@@ -142,7 +142,7 @@ fn Vm.why(mut vm: Vm) -> str needs { Host } {
 /// Loads the page, the component and the spec.
 fn Vm.load_spec(mut vm: Vm, job: CheckJob) needs { Host } fails { Throw } {
     let _ = vm.ask_page("page", UNDEFINED)?
-    let main = "${job.root}/svelte-tla:entry"
+    let main = "${job.root}/misclick:entry"
     let given = vm.bring([Source { path: main.clone(), kind: "module", given: true, before: "", after: "", text: .None }])?
     vm.main_path = vm.strs.name(main)
     let key = vm.file_key(vm.main_path, "module")

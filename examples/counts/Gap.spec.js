@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import Gap from './Gap.svelte';
 
 export default spec(Gap, {

@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import InertCard from './InertCard.svelte';
 
 // The same for a card that nobody can use any more.

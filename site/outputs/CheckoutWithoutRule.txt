@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/CheckoutWithoutRule.spec.ts
+$ npx misclick check src/CheckoutWithoutRule.spec.ts
 ✓ Verified  src/CheckoutWithoutRule.spec.ts
 
   ✓ no error is thrown

@@ -331,15 +331,15 @@ function begin_search(spec, mount, unmount, cell, skip) {
 	for (let i = 0; i < skip.length; i++) $push(search.skip, $parseJson(skip[i]));
 	page.look = look_under;
 	page.told_place = (e) => `${path_of(e)} ${told_element(e)}`;
-	const takes = $global().__svelte_tla_takes;
-	delete $global().__svelte_tla_takes;
+	const takes = $global().__misclick_takes;
+	delete $global().__misclick_takes;
 	if (takes.all !== null)
 		for (const name in parts.props) if (!has(takes.all, name)) $typeError(`the component has no prop ${name}`);
 	search.not_given = [];
 	for (let i = 0; i < takes.needed.length; i++)
 		if (parts.props === undefined || !(takes.needed[i] in parts.props)) $push(search.not_given, takes.needed[i]);
-	search.moves = $global().__svelte_tla_moves === true;
-	delete $global().__svelte_tla_moves;
+	search.moves = $global().__misclick_moves === true;
+	delete $global().__misclick_moves;
 }
 /** Every way to mount the component: one for each combination of the first values of props. */
 function ways_to_mount() {
@@ -393,10 +393,10 @@ if ($setting('harness')) {
 	};
 	$define(
 		$global(),
-		'__svelte_tla_begin',
+		'__misclick_begin',
 		{
 			begin(spec, mount, unmount, cell, skip, out_of_date, only_read, plugins) {
-				delete $global().__svelte_tla_begin;
+				delete $global().__misclick_begin;
 				page.given_ids = [];
 				begin_search(spec, mount, unmount, cell, skip);
 				search.out_of_date = out_of_date;
@@ -409,10 +409,10 @@ if ($setting('harness')) {
 	// front/component.mjs has the component call this with functions that read its variables.
 	$define(
 		$global(),
-		'__svelte_tla_reads',
+		'__misclick_reads',
 		{
 			reads(all) {
-				delete $global().__svelte_tla_reads;
+				delete $global().__misclick_reads;
 				search.reads = all;
 			}
 		}.reads,

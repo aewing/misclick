@@ -1,4 +1,4 @@
-import { returns, spec } from 'svelte-tla';
+import { returns, spec } from 'misclick';
 import Twice from './Twice.svelte';
 
 export default spec(Twice, {

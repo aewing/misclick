@@ -1,4 +1,4 @@
-import { any, returns, spec } from 'svelte-tla';
+import { any, returns, spec } from 'misclick';
 import Returns from './Returns.svelte';
 
 export default spec(Returns, {

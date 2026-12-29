@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import Chained from './Chained.svelte';
 
 export default spec(Chained, {

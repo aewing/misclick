@@ -1,6 +1,6 @@
 ---
 title: How it works
-description: Svelte TLA runs your component on Svelte's own runtime, saves the whole memory, and goes back to try every other order.
+description: Misclick runs your component on Svelte's own runtime, saves the whole memory, and goes back to try every other order.
 ---
 
 <p class="lead">It runs your component, saves everything in memory, does one thing, checks your rules, goes back, and does the next thing instead. It stops when nothing leads to a new state.</p>
@@ -57,7 +57,7 @@ Svelte keeps counters that only go up. Compared as they are, no two states would
 
 ## Its own engine
 
-To go back, the whole memory of a program has to be saved and restored, with closures and waiting promises. Browsers cannot do that. So Svelte TLA has its own [JavaScript engine and browser model](/engine/).
+To go back, the whole memory of a program has to be saved and restored, with closures and waiting promises. Browsers cannot do that. So Misclick has its own [JavaScript engine and browser model](/engine/).
 
 ## How it is checked itself
 

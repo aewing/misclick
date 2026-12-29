@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import BothSizes from './BothSizes.svelte';
 
 export default spec(BothSizes, {

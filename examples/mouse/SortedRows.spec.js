@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import SortedRows from './SortedRows.svelte';
 
 // A row goes to another place in the same list. The mouse leaves it without moving.

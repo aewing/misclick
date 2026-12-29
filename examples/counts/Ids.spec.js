@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Ids from './Ids.svelte';
 
 export default spec(Ids, {

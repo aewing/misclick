@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/Price.spec.ts
+$ npx misclick check src/Price.spec.ts
 Refused  src/Price.spec.ts
 
   refused: network

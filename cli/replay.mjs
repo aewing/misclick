@@ -22,7 +22,7 @@ const in_page = `
 
 	// The page has loaded long before the component is there. The program hears of it at the step where the search has it.
 	// The page is not loaded as long as this has no answer.
-	new Image().src = '/svelte-tla-load';
+	new Image().src = '/misclick-load';
 	globalThis.__loads = new Promise((done) => addEventListener('pageshow', () => later(done)));
 	// What the browser loads by itself is there at once. The steps say when the page hears of it.
 	const heard_late = { sheet: [], picture: [] };
@@ -308,8 +308,8 @@ const in_page = `
 		return Object.defineProperty(f, 'name', { value: name });
 	};
 
-	globalThis.__svelte_tla_reads = (all) => { delete globalThis.__svelte_tla_reads; reads = all; };
-	globalThis.__svelte_tla_begin = (spec, mount, unmount, cell, skip, out_of_date, only_read) => { given_mount = { spec, mount, unmount, cell, out_of_date, only_read }; };
+	globalThis.__misclick_reads = (all) => { delete globalThis.__misclick_reads; reads = all; };
+	globalThis.__misclick_begin = (spec, mount, unmount, cell, skip, out_of_date, only_read) => { given_mount = { spec, mount, unmount, cell, out_of_date, only_read }; };
 	globalThis.__passes = (ms) => goes_to(now + ms);
 	// What sheets move goes by the browser's own clock, which is never quite where that of the page is. Whoever reads a style half way
 	// gets it as it is by the clock of the page.
@@ -821,7 +821,7 @@ async function replay_from({ root, spec }, verdict, binary, film, late, places, 
 					responseHeaders: [{ name: 'content-type', value: 'image/svg+xml' }],
 					body: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"/>').toString('base64')
 				}).catch(() => {});
-			if (request.url.endsWith('/svelte-tla-load')) has_loaded = give;
+			if (request.url.endsWith('/misclick-load')) has_loaded = give;
 			else give();
 		});
 		await send('Fetch.enable', { patterns: [{ resourceType: 'Image' }] });

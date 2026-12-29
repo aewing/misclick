@@ -11,7 +11,7 @@ node gates/run.mjs 4 --part 0/2   # a share of it, so that several machines can 
 It exits with 0 only if every gate asked for passes. An item passes only if nothing its row in `items.mjs` lists as missing
 is still missing. A share is reported as a share and never as done.
 
-[done.json](done.json) lists the items claimed done. The "Items claimed done" job runs their whole gates with Svelte TLA's
+[done.json](done.json) lists the items claimed done. The "Items claimed done" job runs their whole gates with Misclick's
 own engine from this repository, on x86-64 and ARM. That job, and no other, says what works.
 
 `node gates/selftest.mjs` checks the gates themselves. They must fail for an engine that is missing, stops early, says the
@@ -70,8 +70,8 @@ because an engine that ignores zones would pass every date test in UTC.
   there by mistake would be excused. The file also fixes the number of runs, so a half-finished download cannot pass for a
   shorter list.
 * `v8-known.json` lists where V8 differs from test262. It applies only with `--engine v8`, which checks the gate against a
-  real engine. It never excuses Svelte TLA's own.
-* Tests of tail calls are turned around for Svelte TLA's own engine: they have to overflow the stack, as they do in every
+  real engine. It never excuses Misclick's own.
+* Tests of tail calls are turned around for Misclick's own engine: they have to overflow the stack, as they do in every
   Chrome. An engine with tail calls would call a component correct that crashes there.
 * `node gates/test262/record.mjs` makes both files again.
 
@@ -224,4 +224,4 @@ of [judge.mjs](tla/judge.mjs). What is compared, besides the verdict and the nam
 * The counterexample itself, for temporal properties of random models: it has to be a behaviour of the system, be fair, and
   break the property. For the other models the counterexample is not checked yet, and item 17 lists that as missing.
 
-Pinned tools and suites are fetched by `node toolchain/get.mjs NAME...` into `.cache`, or into `SVELTE_TLA_CACHE`.
+Pinned tools and suites are fetched by `node toolchain/get.mjs NAME...` into `.cache`, or into `MISCLICK_CACHE`.

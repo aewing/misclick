@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Fades from './Fades.svelte';
 
 export default spec(Fades, {

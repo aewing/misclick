@@ -1,4 +1,4 @@
-import { any, returns, settles, spec } from 'svelte-tla';
+import { any, returns, settles, spec } from 'misclick';
 import Given from './Given.svelte';
 
 // The result tells every value that was declared, also those that JSON has no form for.

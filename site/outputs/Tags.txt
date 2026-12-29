@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/Tags.spec.ts
+$ npx misclick check src/Tags.spec.ts
 ✗ Violated  src/Tags.spec.ts
 
   ✗ the page is out of date: it shows "0 chosen" in <p>, and now that would be "1 chosen" in <p>

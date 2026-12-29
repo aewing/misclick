@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Grows from './Grows.svelte';
 
 // The card is larger while the mouse is on it, so it covers the button only then.

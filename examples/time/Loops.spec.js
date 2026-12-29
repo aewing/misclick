@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Loops from './Loops.svelte';
 
 export default spec(Loops, {

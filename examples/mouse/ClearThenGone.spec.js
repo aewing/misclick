@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import ClearThenGone from './ClearThenGone.svelte';
 
 // The card is not visible first, and leaves the page later.

@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Meet from './Meet.svelte';
 
 export default spec(Meet, {

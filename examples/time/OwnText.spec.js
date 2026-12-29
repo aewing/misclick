@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import OwnText from './OwnText.svelte';
 
 // Nobody asks for the text of what a timer calls.

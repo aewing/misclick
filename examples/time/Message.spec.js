@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Message from './Message.svelte';
 
 export default spec(Message, {

@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { search } from './graph/draw.js';
 
 const here = import.meta.dirname,
-	at = mkdtempSync(join(tmpdir(), 'svelte-tla-card-')),
+	at = mkdtempSync(join(tmpdir(), 'misclick-card-')),
 	font = (name) =>
 		`data:font/woff2;base64,${readFileSync(join(here, `node_modules/@fontsource-variable/${name}/files/${name}-latin-wght-normal.woff2`)).toString('base64')}`,
 	icon = readFileSync(join(here, 'src/images/icon.svg'), 'utf8');
@@ -59,7 +59,7 @@ p { position: absolute; left: 64px; bottom: 60px; margin: 0; color: #b4c4be; fon
 .here { stroke: #fff; stroke-width: 2; }
 .flag { fill: #ff8768; font: 650 23px Sans; }
 </style>${search()}
-<div class="name">${icon}Svelte TLA</div>
+<div class="name">${icon}Misclick</div>
 <h1>Formal<br>verification<br>for Svelte</h1>
 <p>Finds the one order of events<br>that breaks your component.</p>`
 	);

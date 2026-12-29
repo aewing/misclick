@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import NextRow from './NextRow.svelte';
 
 // The next row comes under the mouse, which does not move.

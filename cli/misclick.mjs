@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// svelte-tla check FILE [--states N] [--film FOLDER] [--json]
+// misclick check FILE [--states N] [--film FOLDER] [--json]
 // Searches every order of events for one that breaks what a spec declares. DESIGN.md section 2 has the verdicts and exit codes.
 import { spawnSync } from 'node:child_process';
 import { accessSync, constants, statSync } from 'node:fs';
@@ -12,14 +12,14 @@ import { replay } from './replay.mjs';
 import { screens_for, told_screen, whole_screen } from './screens.mjs';
 
 const front = join(import.meta.dirname, '../front/');
-const usage = `usage: svelte-tla check FILE.spec.ts [--states N] [--film FOLDER] [--json]
+const usage = `usage: misclick check FILE.spec.ts [--states N] [--film FOLDER] [--json]
 
   --states N      stop after N states, 20000 if this is left out
   --film FOLDER   save a picture of the page in Chrome after each step of a bug
   --json          print the result as JSON
 
 The variable CHROME says where Chrome is, if it is not found.
-https://aewing.github.io/svelte-tla/`;
+https://misclick.vibes.dev/`;
 const is_file = (path) => statSync(path, { throwIfNoEntry: false })?.isFile() === true;
 function is_program(path) {
 	try {
@@ -72,8 +72,8 @@ const spec = resolve(positionals[1]),
 	/** The package has an engine for each kind of computer. One that was built in a checkout has no name of its own. */
 	engines = join(import.meta.dirname, '../engine'),
 	kind = `${process.platform}-${process.arch}`,
-	binary = process.env.SVELTE_TLA_ENGINE ?? [join(engines, 'engine'), join(engines, `engine-${kind}`)].find(is_file);
-if (!binary) not_run(`svelte-tla runs on Linux and on Macs with Apple silicon. There is no engine for ${kind} here.`);
+	binary = process.env.MISCLICK_ENGINE ?? [join(engines, 'engine'), join(engines, `engine-${kind}`)].find(is_file);
+if (!binary) not_run(`misclick runs on Linux and on Macs with Apple silicon. There is no engine for ${kind} here.`);
 /** The same time zone and language everywhere, so that a search gives the same result on every machine. */
 const place = { TZ: 'America/Los_Angeles', LANG: 'en_US.UTF-8', LC_ALL: 'en_US.UTF-8' };
 function search(skip, screen, places) {
@@ -90,13 +90,13 @@ function search(skip, screen, places) {
 		encoding: 'utf8',
 		maxBuffer: 1 << 28,
 		// front/host.mjs stops the engine if this process is gone before it.
-		env: { ...process.env, ...place, SVELTE_TLA_CLI: process.pid }
+		env: { ...process.env, ...place, MISCLICK_CLI: process.pid }
 	});
 	if (error?.code === 'ENOENT' || error?.code === 'EACCES') {
 		not_run(`the engine cannot start: ${error.message}`);
 	}
 	if (signal === 'SIGILL')
-		not_run('this processor is too old for svelte-tla. It takes x86-64 with AVX2, or 64-bit ARM of version 8.2 or later');
+		not_run('this processor is too old for misclick. It takes x86-64 with AVX2, or 64-bit ARM of version 8.2 or later');
 	let verdict;
 	try {
 		verdict = JSON.parse(stdout);
@@ -284,7 +284,7 @@ const untried = (() => {
 	try {
 		const { VERSION } = createRequire(spec)('svelte/compiler');
 		return is_newer(VERSION)
-			? `Svelte ${VERSION} is newer than all that this svelte-tla was tested with, up to ${tested.last}`
+			? `Svelte ${VERSION} is newer than all that this misclick was tested with, up to ${tested.last}`
 			: '';
 	} catch {
 		return '';
@@ -368,7 +368,7 @@ else {
 		console.log(
 			verdict.replay.same
 				? `${verdict.replay.version} does the same, step by step${verdict.replay.late ? ', if its frames come late, as on a page that is busy' : ''}.`
-				: `The browser disagrees, so this is a mistake in Svelte TLA. It found: ${verdict.replay.seen}.`
+				: `The browser disagrees, so this is a mistake in Misclick. It found: ${verdict.replay.seen}.`
 		);
 	else if (verdict.verdict === 'violated' && !as_chrome)
 		console.log('Not replayed: this happens where a browser does as Firefox and Safari do, and not as Chrome does.');

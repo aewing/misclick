@@ -1,9 +1,9 @@
 ---
 title: Bugs it finds
-description: "Small components with bugs that Svelte TLA finds: an old search result, lost input, work after unmounting and others, with their specs and results."
+description: "Small components with bugs that Misclick finds: an old search result, lost input, work after unmounting and others, with their specs and results."
 ---
 
-<p class="lead">Each of these components looks right and works when you try it once. The files are in <a href="https://github.com/aewing/svelte-tla/tree/main/examples/guide">examples/guide</a>, and what is printed here is what the tool printed.</p>
+<p class="lead">Each of these components looks right and works when you try it once. The files are in <a href="https://github.com/aewing/misclick/tree/main/examples/guide">examples/guide</a>, and what is printed here is what the tool printed.</p>
 
 | Bug                                                 | What happens                                           | How it is found                 |
 | --------------------------------------------------- | ------------------------------------------------------ | ------------------------------- |

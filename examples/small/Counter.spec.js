@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Counter from './Counter.svelte';
 
 // Nothing is wrong here, and until the numbers inside Svelte are normalised nobody can say that it was shown.

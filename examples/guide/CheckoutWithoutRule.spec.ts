@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import Checkout from './Checkout.svelte';
 
 // The same as Checkout.spec.ts, but with no rule about charging. So nothing stops the search, and it visits every state.

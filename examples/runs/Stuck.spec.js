@@ -1,4 +1,4 @@
-import { leadsTo, settles, spec, weak } from 'svelte-tla';
+import { leadsTo, settles, spec, weak } from 'misclick';
 import Stuck from './Stuck.svelte';
 
 export default spec(Stuck, {

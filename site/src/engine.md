@@ -1,6 +1,6 @@
 ---
 title: Engine and browser model
-description: The JavaScript engine and the browser model of Svelte TLA, what they refuse, and where they are known to differ from Chrome and V8.
+description: The JavaScript engine and the browser model of Misclick, what they refuse, and where they are known to differ from Chrome and V8.
 ---
 
 <p class="lead">The engine runs JavaScript and Svelte's own runtime. The whole memory of the program can be saved, compared and restored.</p>

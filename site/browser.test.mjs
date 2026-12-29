@@ -23,7 +23,7 @@ let site, server, browser;
 before(async () => {
 	if (skip) return;
 	assert.ok(chrome, 'CHROME has to name Chrome');
-	site = mkdtempSync(join(tmpdir(), 'svelte-tla-site-'));
+	site = mkdtempSync(join(tmpdir(), 'misclick-site-'));
 	const { status, stderr } = spawnSync(process.execPath, ['node_modules/@11ty/eleventy/cmd.cjs', `--output=${site}`, '--quiet'], {
 		cwd: import.meta.dirname,
 		encoding: 'utf8',

@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Longer from './Longer.svelte';
 
 export default spec(Longer, {

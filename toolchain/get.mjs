@@ -1,6 +1,6 @@
 // Fetches pinned tools and test suites: node toolchain/get.mjs blood test262 ...
 // Tools are checked against their SHA-256. Suites are checked out at an exact commit.
-// Prints one path per name. Files go to SVELTE_TLA_CACHE, or .cache in this repository.
+// Prints one path per name. Files go to MISCLICK_CACHE, or .cache in this repository.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import {
@@ -19,7 +19,7 @@ import { basename, join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 export const pins = JSON.parse(readFileSync(join(root, 'toolchain/pins.json'), 'utf8'));
-export const cache = resolve(process.env.SVELTE_TLA_CACHE ?? join(root, '.cache'));
+export const cache = resolve(process.env.MISCLICK_CACHE ?? join(root, '.cache'));
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' });
 
 /** The pin, and the name and size of every file. Notices a cached tool that lost files or was cut short. */

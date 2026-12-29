@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Live from './Live.svelte';
 
 export default spec(Live, {

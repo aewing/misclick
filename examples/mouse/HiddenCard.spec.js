@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import HiddenCard from './HiddenCard.svelte';
 
 // The card stays in the page and is not shown any more.

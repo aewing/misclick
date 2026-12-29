@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/Fixed.spec.ts
+$ npx misclick check src/Fixed.spec.ts
 ✓ Verified  src/Fixed.spec.ts
 
   ✓ neverChargedTwice

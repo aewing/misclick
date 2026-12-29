@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Dropped from './Dropped.svelte';
 
 export default spec(Dropped, {

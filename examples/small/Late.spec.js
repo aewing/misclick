@@ -1,4 +1,4 @@
-import { spec, settles } from 'svelte-tla';
+import { spec, settles } from 'misclick';
 import Late from './Late.svelte';
 
 // The timer has to run while the call is still open.

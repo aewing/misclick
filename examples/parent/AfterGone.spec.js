@@ -1,4 +1,4 @@
-import { any, returns, settles, spec } from 'svelte-tla';
+import { any, returns, settles, spec } from 'misclick';
 import AfterGone from './AfterGone.svelte';
 
 export default spec(AfterGone, {

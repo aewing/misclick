@@ -1,6 +1,6 @@
 ---
 title: Gates
-description: The tests that decide when a part of Svelte TLA is done, what they compare with, and how to run them.
+description: The tests that decide when a part of Misclick is done, what they compare with, and how to run them.
 ---
 
 <p class="lead">A gate is a set of tests that decides whether a part of the project is done.</p>
@@ -54,11 +54,11 @@ NOT DONE    2  Calibration set: no gate yet
 ```
 
 Items 4 to 10 need the engine and the test suites. `toolchain/get.mjs` fetches the pinned suites, for example with
-`node toolchain/get.mjs test262`. The variable `SVELTE_TLA_ENGINE` says which engine to run. A share of a gate, such as
+`node toolchain/get.mjs test262`. The variable `MISCLICK_ENGINE` says which engine to run. A share of a gate, such as
 `--part 0/400`, is reported as a share and never as done.
 
 ```sh
-SVELTE_TLA_ENGINE=$PWD/engine/engine node gates/run.mjs 4 --part 0/400
+MISCLICK_ENGINE=$PWD/engine/engine node gates/run.mjs 4 --part 0/400
 ```
 
 `node gates/selftest.mjs` tests the gates. They must fail for an engine that is missing, stops early, says the same thing to
@@ -68,7 +68,7 @@ everything, answers twice, or refuses something it should run.
 
 ## Three checks outside the plan
 
-[gates/check](repo:gates/check/run.mjs) runs `svelte-tla check` on more than 180 specs in `examples/`, with bugs and without. It compares the
+[gates/check](repo:gates/check/run.mjs) runs `misclick check` on more than 180 specs in `examples/`, with bugs and without. It compares the
 result, the exact steps and what Chrome does with what is known of each. Most of the pages on this site show such examples.
 
 [gates/same](repo:gates/same/run.mjs) holds pages for what the engine once did in another way than Chrome while no test of a

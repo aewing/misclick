@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import HoverCount from './HoverCount.svelte';
 
 // The tooltip takes no leave of the mouse when it goes.

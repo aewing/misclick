@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import Capture from './Capture.svelte';
 
 export default spec(Capture, {

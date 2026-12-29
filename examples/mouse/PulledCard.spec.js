@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import PulledCard from './PulledCard.svelte';
 
 // The mouse only has to move on the card, and not to go anywhere else.

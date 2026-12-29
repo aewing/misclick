@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Filled from './Filled.svelte';
 
 export default spec(Filled, {

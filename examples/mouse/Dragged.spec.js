@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Dragged from './Dragged.svelte';
 
 export default spec(Dragged, {

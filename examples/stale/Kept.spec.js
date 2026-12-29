@@ -1,4 +1,4 @@
-import { returns, spec } from 'svelte-tla';
+import { returns, spec } from 'misclick';
 import Kept from './Kept.svelte';
 
 export default spec(Kept, {

@@ -58,12 +58,12 @@ export function with_values(code, values) {
 	for (const { n, name, parent, key } of found.sort((a, b) => b.n.start - a.n.start)) {
 		if (declared.has(name.split('.')[0])) throw refused(`define: ${name}, which is also a variable of a module`);
 		if (!used.includes(name)) used.push(name);
-		let call = `__svelte_tla_value_${used.indexOf(name)}()`;
+		let call = `__misclick_value_${used.indexOf(name)}()`;
 		// `new f()()` would make an object of f.
 		if (parent?.type === 'NewExpression' && key === 'callee') call = `(${call})`;
 		if (parent?.type === 'Property' && parent.shorthand) call = `${name}: ${call}`;
 		out = out.slice(0, n.start) + call + out.slice(n.end);
 	}
 	// On the first line, so that the others keep their numbers.
-	return used.map((name, i) => `function __svelte_tla_value_${i}() { return (${values[name]}); } `).join('') + out;
+	return used.map((name, i) => `function __misclick_value_${i}() { return (${values[name]}); } `).join('') + out;
 }

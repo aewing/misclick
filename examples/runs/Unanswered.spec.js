@@ -1,4 +1,4 @@
-import { leadsTo, settles, spec } from 'svelte-tla';
+import { leadsTo, settles, spec } from 'misclick';
 import Answered from './Answered.svelte';
 
 export default spec(Answered, {

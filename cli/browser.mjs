@@ -13,7 +13,7 @@ function remove(profile) {
 }
 /** A connection to Chrome's own debugging protocol. */
 export async function connect(binary, flags = [], once_more = true) {
-	const profile = mkdtempSync(join(tmpdir(), 'svelte-tla-chrome-'));
+	const profile = mkdtempSync(join(tmpdir(), 'misclick-chrome-'));
 	const child = spawn(
 		binary,
 		[

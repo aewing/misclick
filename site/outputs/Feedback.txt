@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/Feedback.spec.ts
+$ npx misclick check src/Feedback.spec.ts
 ✗ Violated  src/Feedback.spec.ts
 
   ✗ neverLosesText

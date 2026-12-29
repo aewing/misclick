@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Mutated from './Mutated.svelte';
 
 export default spec(Mutated, { never: ['keys'] });

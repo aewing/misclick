@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import AtOnce from './AtOnce.svelte';
 
 export default spec(AtOnce, {

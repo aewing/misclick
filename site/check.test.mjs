@@ -9,7 +9,7 @@ import { check } from './check.mjs';
 const good = {
 	'site/index.html': '<link rel="stylesheet" href="/base/style.css"><h2 id="a">A</h2><a href="/base/other/#b">b</a>',
 	'site/other/index.html':
-		'<h2 id="b">B</h2><a href="#b">here</a><a href="https://github.com/aewing/svelte-tla/blob/main/DESIGN.md#7-states">d</a>',
+		'<h2 id="b">B</h2><a href="#b">here</a><a href="https://github.com/aewing/misclick/blob/main/DESIGN.md#7-states">d</a>',
 	'site/style.css': "@font-face { src: url('font.woff2') }",
 	'site/font.woff2': '',
 	'DESIGN.md': '# Design\n\n## 7. States\n'
@@ -40,7 +40,7 @@ for (const [what, change, expected] of [
 	['a link that is not encrypted', index('<a href="http://example.com/">x</a>'), /not https/],
 	[
 		'a file that the repository does not have',
-		index('<a href="https://github.com/aewing/svelte-tla/blob/main/NONE.md">x</a>'),
+		index('<a href="https://github.com/aewing/misclick/blob/main/NONE.md">x</a>'),
 		/not in the repository/
 	],
 	['a heading that a file does not have', { 'DESIGN.md': '# Design\n' }, /no heading/],
@@ -48,7 +48,7 @@ for (const [what, change, expected] of [
 	['a place that only the search box leads to', { 'site/search.json': '[{ "url": "other/#none" }]' }, /no such anchor/],
 	[
 		'a picture for other sites that is not there',
-		index('<meta property="og:image" content="https://aewing.github.io/svelte-tla/images/none.png">'),
+		index('<meta property="og:image" content="https://misclick.vibes.dev/images/none.png">'),
 		/not there/
 	],
 	['a page that nothing links to', { 'site/alone/index.html': '' }, /no page links to it/]

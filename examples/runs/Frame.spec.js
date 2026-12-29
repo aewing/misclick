@@ -1,4 +1,4 @@
-import { eventually, spec } from 'svelte-tla';
+import { eventually, spec } from 'misclick';
 import Frame from './Frame.svelte';
 
 export default spec(Frame, {

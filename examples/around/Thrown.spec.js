@@ -1,4 +1,4 @@
-import { settles, spec } from 'svelte-tla';
+import { settles, spec } from 'misclick';
 import Thrown from './Thrown.svelte';
 
 export default spec(Thrown, {

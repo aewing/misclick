@@ -4,8 +4,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { slug } from './slug.js';
 
-const main = 'https://github.com/aewing/svelte-tla/blob/main/';
-const published = 'https://aewing.github.io/svelte-tla/';
+const main = 'https://github.com/aewing/misclick/blob/main/';
+const published = 'https://misclick.vibes.dev/';
 const unescape = (s) =>
 	s
 		.replace(/&quot;/g, '"')

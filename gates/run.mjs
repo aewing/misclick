@@ -33,7 +33,7 @@ const find = (id) =>
 	})();
 const asked = values.claimed ? read('done.json').map(find) : positionals.length ? positionals.map(find) : items;
 // What is claimed is claimed of the engine in this repository.
-if (values.claimed) delete process.env.SVELTE_TLA_ENGINE;
+if (values.claimed) delete process.env.MISCLICK_ENGINE;
 if (values.claimed && !asked.length) {
 	console.log('no item is claimed done yet');
 	process.exit(0);
@@ -75,7 +75,7 @@ if (values.list) writeFileSync(values.list, all.map(([id, why]) => `${id}\t${why
 const passed = asked.length - failed;
 console.log(
 	reference
-		? `${who} agrees with ${passed} of ${asked.length} gates. This says nothing about Svelte TLA.`
+		? `${who} agrees with ${passed} of ${asked.length} gates. This says nothing about Misclick.`
 		: `${passed} of ${asked.length} gates pass${parts > 1 ? `, for part ${values.part} only` : ''}`
 );
 process.exitCode = failed ? 1 : 0;

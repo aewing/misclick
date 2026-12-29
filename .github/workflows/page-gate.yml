@@ -1,8 +1,8 @@
 name: Page gate
 
-# Real Chrome runs the pages of items 5, 7, 8 and 9 the way Svelte TLA's own engine has to: with files, and no server.
+# Real Chrome runs the pages of items 5, 7, 8 and 9 the way Misclick's own engine has to: with files, and no server.
 # It has to pass all of them, apart from differences listed one by one, and it is watched while it does, because a test may
-# be refused only for what Chrome was seen using. This tests the gate. It says nothing about Svelte TLA.
+# be refused only for what Chrome was seen using. This tests the gate. It says nothing about Misclick.
 on:
   push:
     branches: [main]
@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SVELTE_TLA_CACHE: ${{ github.workspace }}/.cache
+  MISCLICK_CACHE: ${{ github.workspace }}/.cache
 
 jobs:
   chrome:

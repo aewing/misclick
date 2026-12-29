@@ -1,8 +1,8 @@
 namespace engine
 
-const USAGE: str = "usage: svelte-tla-engine test262 < JOBS\n       svelte-tla-engine svelte < JOBS\n       svelte-tla-engine page < JOBS\n       svelte-tla-engine check JOB\n       svelte-tla-engine temporal FILE\n       svelte-tla-engine run FILE\n"
+const USAGE: str = "usage: misclick-engine test262 < JOBS\n       misclick-engine svelte < JOBS\n       misclick-engine page < JOBS\n       misclick-engine check JOB\n       misclick-engine temporal FILE\n       misclick-engine run FILE\n"
 
-/// Svelte TLA's JavaScript engine, as the gates and people who work on it start it.
+/// Misclick's JavaScript engine, as the gates and people who work on it start it.
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, std.os.Libc } fails { std.sys.IoError } {
     let args = std.os.args()
     if !(args.len() == 1 && (args[0] == "test262" || args[0] == "svelte" || args[0] == "page")) && !(args.len() == 2 && (args[0] == "share" || args[0] == "svelte-share" || args[0] == "page-share" || args[0] == "check" || args[0] == "temporal" || args[0] == "run")) {

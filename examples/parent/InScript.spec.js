@@ -1,4 +1,4 @@
-import { any, returns, spec } from 'svelte-tla';
+import { any, returns, spec } from 'misclick';
 import InScript from './InScript.svelte';
 
 export default spec(InScript, {

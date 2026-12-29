@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/SearchFixed.spec.ts --states 3000
+$ npx misclick check src/SearchFixed.spec.ts --states 3000
 Incomplete  src/SearchFixed.spec.ts
 
   there are more than 3000 states

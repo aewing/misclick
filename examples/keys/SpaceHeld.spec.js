@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import SpaceHeld from './SpaceHeld.svelte';
 
 // The click only comes when the key comes up. The rule is broken in between.

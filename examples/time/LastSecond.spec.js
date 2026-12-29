@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import LastSecond from './LastSecond.svelte';
 
 export default spec(LastSecond, { never: ['keys', 'unmounts', 'actsTwice'], invariants: { seen: ({ state }) => !state.missed } });

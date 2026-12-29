@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/Quantity.spec.ts
+$ npx misclick check src/Quantity.spec.ts
 ✗ Violated  src/Quantity.spec.ts
 
   ✗ withinStock

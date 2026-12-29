@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import SkippedCard from './SkippedCard.svelte';
 
 // The card has a box, but nothing of it is drawn any more.

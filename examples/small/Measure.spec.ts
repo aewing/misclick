@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Measure from './Measure.svelte';
 
 // What is refused is named, with the line that asks for it.

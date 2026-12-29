@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import ShutDialog from './ShutDialog.svelte';
 
 // The dialog stays in the page, and closes under the mouse.

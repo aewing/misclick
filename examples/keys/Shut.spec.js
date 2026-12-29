@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Shut from './Shut.svelte';
 
 export default spec(Shut, {

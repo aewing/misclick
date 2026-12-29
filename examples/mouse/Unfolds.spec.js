@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Unfolds from './Unfolds.svelte';
 
 // What is found under the card grows then, and covers the button.

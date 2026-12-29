@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import SmallUnder from './SmallUnder.svelte';
 
 // A small button under something that covers the whole page.

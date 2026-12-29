@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/Status.spec.ts
+$ npx misclick check src/Status.spec.ts
 ✗ Violated  src/Status.spec.ts
 
   ✗ sentStaysSent

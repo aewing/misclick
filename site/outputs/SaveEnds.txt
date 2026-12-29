@@ -1,4 +1,4 @@
-$ npx svelte-tla check src/SaveEnds.spec.ts
+$ npx misclick check src/SaveEnds.spec.ts
 ✗ Violated  src/SaveEnds.spec.ts
 
   ✗ savingEnds

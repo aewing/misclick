@@ -1,9 +1,9 @@
 ---
 title: About the project
-description: Who wrote Svelte TLA, which reviews would help, and the rules that a change has to follow.
+description: Who wrote Misclick, which reviews would help, and the rules that a change has to follow.
 ---
 
-<p class="lead">For anyone who wants to work on Svelte TLA or look inside it. To use it, start with <a href="/start/">Get started</a>.</p>
+<p class="lead">For anyone who wants to work on Misclick or look inside it. To use it, start with <a href="/start/">Get started</a>.</p>
 
 - [Engine and browser model](/engine/): what runs your component
 - [Gates](/gates/): a gate is a set of tests that decides when a part is done
@@ -19,7 +19,7 @@ That is why the project leans on tests that it did not write: test262, the web p
 ## Reviews that would help
 
 Reviews by people who know model checking or JavaScript engines are very welcome, as
-[issues](https://github.com/aewing/svelte-tla/issues). The question to ask of any part is how it could lead to a false “Verified”.
+[issues](https://github.com/aewing/misclick/issues). The question to ask of any part is how it could lead to a false “Verified”.
 Good places to start:
 
 - [Section 7.2](repo:DESIGN.md#72-ever-growing-numbers-without-a-list-of-names), the rule for counters. It was corrected after each of

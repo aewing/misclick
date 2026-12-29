@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Freezes from './Freezes.svelte';
 
 export default spec(Freezes, {

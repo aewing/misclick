@@ -1,4 +1,4 @@
-import { always, spec } from 'svelte-tla';
+import { always, spec } from 'misclick';
 import Counts from './Counts.svelte';
 
 export default spec(Counts, {

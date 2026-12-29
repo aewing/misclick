@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Slower from './Slower.svelte';
 
 export default spec(Slower, {

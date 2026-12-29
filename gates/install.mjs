@@ -17,11 +17,11 @@ const played = 'does the same, step by step',
 		options: { svelte: { type: 'string', default: tested.last }, 'without-chrome': { type: 'boolean', default: false } }
 	}),
 	root = join(import.meta.dirname, '..'),
-	folder = mkdtempSync(join(tmpdir(), 'svelte-tla-install-')),
+	folder = mkdtempSync(join(tmpdir(), 'misclick-install-')),
 	preprocess = "{ script: async ({ content }) => ({ code: content.replace('MOST = 1', 'MOST = 9') }) }",
 	// As in a project that `sv create` makes.
 	runes = "({ filename }) => (filename.split(/[/\\\\]/).includes('node_modules') ? undefined : true)",
-	spec_of = (name, most) => `import { spec } from 'svelte-tla';
+	spec_of = (name, most) => `import { spec } from 'misclick';
 import Component from './${name}.svelte';
 export default spec(Component, { never: ['keys'], invariants: { small: ({ state }) => state.n < ${most} } });`,
 	want = [
@@ -112,7 +112,7 @@ export default { plugins: [sveltekit({ compilerOptions: { runes: ${runes} }, ali
 	let n = $state(least);
 </script>
 <button onclick={() => (n = browser ? 1 - n : 5)}>{n}</button>`,
-				'src/Alias.spec.js': `import { spec } from 'svelte-tla';
+				'src/Alias.spec.js': `import { spec } from 'misclick';
 import Alias from './Alias.svelte';
 export default spec(Alias, { invariants: { small: ({ state }) => state.n < 2 } });`
 			},
@@ -128,7 +128,7 @@ export default spec(Alias, { invariants: { small: ({ state }) => state.n < 2 } }
 	changed = {
 		'src/Changed.svelte':
 			'<script>const MOST = 1; let n = $state(0);</script><button onclick={() => { if (n < MOST) n++; }}>{n}</button>',
-		'src/Changed.spec.js': `import { spec } from 'svelte-tla';
+		'src/Changed.spec.js': `import { spec } from 'misclick';
 import Changed from './Changed.svelte';
 export default spec(Changed, { invariants: { small: ({ state }) => state.n < 2 } });`
 	};
@@ -144,7 +144,7 @@ try {
 	const tool = positionals[0]
 			? resolve(positionals[0])
 			: execFileSync(process.execPath, [join(root, 'toolchain/pack.mjs'), folder], { encoding: 'utf8' }).trim(),
-		{ SVELTE_TLA_ENGINE: _, ...env } = process.env;
+		{ MISCLICK_ENGINE: _, ...env } = process.env;
 	const check = async ([name, { needs, files, want }]) => {
 		const project = join(folder, name);
 		cpSync(join(root, 'examples/checkout'), join(project, 'src'), { recursive: true });
@@ -160,7 +160,7 @@ try {
 			installed = await run('npm', list, { cwd: project });
 		if (installed.status !== 0) throw new Error(`npm install: ${installed.stderr}`);
 		for (const [spec, code, texts] of want) {
-			const { status, stdout, stderr } = await run(join(project, 'node_modules/.bin/svelte-tla'), ['check', `src/${spec}`], {
+			const { status, stdout, stderr } = await run(join(project, 'node_modules/.bin/misclick'), ['check', `src/${spec}`], {
 				cwd: project,
 				env
 			});
@@ -182,7 +182,7 @@ try {
 		]) {
 			writeFileSync(compiler, text.replaceAll(version, as));
 			const args = ['check', 'src/Fixed.spec.ts'],
-				{ stdout } = await run(join(project, 'node_modules/.bin/svelte-tla'), args, { cwd: project, env }),
+				{ stdout } = await run(join(project, 'node_modules/.bin/misclick'), args, { cwd: project, env }),
 				right =
 					stdout.includes(says.startsWith('refused') ? 'Refused' : '✓ Verified') &&
 					stdout.includes(says) &&

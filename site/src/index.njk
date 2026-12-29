@@ -1,14 +1,14 @@
 ---
 layout: home.njk
 title: Formal verification for Svelte
-description: Svelte TLA tries every order of clicks, keys, replies and timers on a Svelte component. It says Verified, or shows the exact steps that break your rule.
+description: Misclick tries every order of clicks, keys, replies and timers on a Svelte component. It says Verified, or shows the exact steps that break your rule.
 ---
 <div class="hero">
 	<svg class="orbits" viewBox="-1000 -1000 2000 2000" aria-hidden="true">{% for r in [310, 390, 480, 580, 690, 810, 940] %}<circle r="{{ r }}"/>{% endfor %}</svg>
 	<div class="wrap">
 		<div class="say">
 			<h1 id="formal-verification-for-svelte">Formal verification <span>for Svelte</span></h1>
-			<p class="lead"><strong>Find the one order of events that breaks your component.</strong> Write down what must always be true. Svelte TLA tries every order of the clicks, keys, replies, timers and prop changes that <a href="/supported/">it supports</a>, for the values that you list. It says Verified, or shows the steps that break your rule.</p>
+			<p class="lead"><strong>Find the one order of events that breaks your component.</strong> Write down what must always be true. Misclick tries every order of the clicks, keys, replies, timers and prop changes that <a href="/supported/">it supports</a>, for the values that you list. It says Verified, or shows the steps that break your rule.</p>
 			<div class="go">
 				<p class="buttons"><a class="button" href="/start/">Get started</a><a class="button second" href="#a-checkout-that-charges-twice">Try to find the bug</a></p>
 				<p class="facts">For Svelte 5, on Linux and macOS. Open source.</p>
@@ -61,14 +61,14 @@ description: Svelte TLA tries every order of clicks, keys, replies and timers on
 <section class="wrap why">
 	<div class="head">
 		<h2 id="why-use-it">Why use it</h2>
-		<p class="intro">A test goes through the one order of events that you wrote down. Svelte TLA goes through every order of the steps that it supports, the shortest first.</p>
+		<p class="intro">A test goes through the one order of events that you wrote down. Misclick goes through every order of the steps that it supports, the shortest first.</p>
 	</div>
 	<figure class="all">
 		{{ explorer.field | safe }}
 		<figcaption>
 			<p class="n1"><b>{{ explorer.tested }}</b> states <strong>A double-click test</strong> It clicks Pay twice, sees one charge, and passes.</p>
-			<p class="n0"><b>{{ explorer.states }}</b> states <strong>Svelte TLA, with a rule</strong> It gets to the double charge in two clicks and stops there.</p>
-			<p class="rest"><b>{{ explorer.whole }}</b> states <strong>Svelte TLA, without a rule</strong> Nothing stops it, so it visits every state that this checkout can get into.</p>
+			<p class="n0"><b>{{ explorer.states }}</b> states <strong>Misclick, with a rule</strong> It gets to the double charge in two clicks and stops there.</p>
+			<p class="rest"><b>{{ explorer.whole }}</b> states <strong>Misclick, without a rule</strong> Nothing stops it, so it visits every state that this checkout can get into.</p>
 		</figcaption>
 	</figure>
 	<h3 class="lede" id="bugs">Six bugs that it finds</h3>
@@ -102,13 +102,13 @@ description: Svelte TLA tries every order of clicks, keys, replies and timers on
 	<div class="then">
 		<div>
 			<h3>Run it</h3>
-			{% shell "npx svelte-tla check src/Checkout.spec.ts" %}
+			{% shell "npx misclick check src/Checkout.spec.ts" %}
 			<p>It compiles your component with your own Svelte and your own config, and searches every state that the component can get into, the closest ones first. If there are too many to visit, it says Incomplete.</p>
 			<p><a class="more" href="/how-it-works/">More on how it works</a></p>
 		</div>
 		<div>
 			<h3 id="the-recording">See the bug in Chrome</h3>
-			{% shell "npx svelte-tla check src/Checkout.spec.ts --film pictures" %}
+			{% shell "npx misclick check src/Checkout.spec.ts --film pictures" %}
 			<p>If Chrome is installed, the bug is played back in it, so you see that it is real. With <code>--film</code> you also get a picture of each step.</p>
 			<p><a class="more" href="/verdicts/#the-recording">Watch the recording</a></p>
 		</div>
@@ -199,8 +199,8 @@ description: Svelte TLA tries every order of clicks, keys, replies and timers on
 		<div>
 			<h2 id="try-it">Try it</h2>
 			<p class="intro">In a project with Svelte 5.56 or later, on Linux or a Mac with Apple silicon.</p>
-			<p class="buttons"><a class="button" href="/start/">Write your first spec</a><a class="button second" href="https://github.com/aewing/svelte-tla">GitHub</a></p>
+			<p class="buttons"><a class="button" href="/start/">Write your first spec</a><a class="button second" href="https://github.com/aewing/misclick">GitHub</a></p>
 		</div>
-		{% shell "npm install -D https://github.com/aewing/svelte-tla/releases/latest/download/svelte-tla.tgz" %}
+		{% shell "npm install -D https://github.com/aewing/misclick/releases/latest/download/misclick.tgz" %}
 	</div>
 </section>

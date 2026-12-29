@@ -1,3 +1,3 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Tooltip from './Tooltip.svelte';
 export default spec(Tooltip, {});

@@ -14,7 +14,7 @@ const root = join(import.meta.dirname, '../..'),
 		seed: { type: 'string', default: '1' }
 	},
 	{ values } = parseArgs({ options }),
-	engine = process.env.SVELTE_TLA_ENGINE ?? join(root, 'engine/engine'),
+	engine = process.env.MISCLICK_ENGINE ?? join(root, 'engine/engine'),
 	folder = mkdtempSync(join(tmpdir(), 'temporal-'));
 
 let state = +values.seed;

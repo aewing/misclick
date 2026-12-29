@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Sooner from './Sooner.svelte';
 
 export default spec(Sooner, {

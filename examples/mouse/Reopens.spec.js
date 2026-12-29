@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import Reopens from './Reopens.svelte';
 
 // The browser tells what was around the tooltip that the mouse is on it, as soon as the tooltip leaves.

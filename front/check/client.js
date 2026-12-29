@@ -1,15 +1,15 @@
 // What compiled components import as 'svelte/internal/client'. Everything is Svelte's own. What reads values for the markup is
 // also noted at the effect that it belongs to, for again.js. Such a note is gone when its effect is.
-import * as svelte from 'svelte-tla:client';
-import { active_effect, untrack } from 'svelte-tla:runtime';
-import { component_context } from 'svelte-tla:context';
-import { STATE_SYMBOL } from 'svelte-tla:constants';
-import { copy_of, is_reading, Items, not_sure, UNKNOWN } from 'svelte-tla:again';
-export * from 'svelte-tla:client';
+import * as svelte from 'misclick:client';
+import { active_effect, untrack } from 'misclick:runtime';
+import { component_context } from 'misclick:context';
+import { STATE_SYMBOL } from 'misclick:constants';
+import { copy_of, is_reading, Items, not_sure, UNKNOWN } from 'misclick:again';
+export * from 'misclick:client';
 
 const note = (part) => {
 	part.context = component_context;
-	if (active_effect !== null) (active_effect.svelte_tla ??= []).push(part);
+	if (active_effect !== null) (active_effect.misclick ??= []).push(part);
 	return part;
 };
 /** What Svelte reads is kept, but not what again.js does. */
@@ -88,7 +88,7 @@ export const derived_safe_equal = derives(svelte.derived_safe_equal);
 /** An effect of the program is no part of the page. */
 export const user_pre_effect = (f) => {
 	const effect = svelte.user_pre_effect(f);
-	if (effect) effect.svelte_tla_own = true;
+	if (effect) effect.misclick_own = true;
 	return effect;
 };
 function if_block(node, choose, ...more) {

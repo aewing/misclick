@@ -1,4 +1,4 @@
-import { spec } from 'svelte-tla';
+import { spec } from 'misclick';
 import ClearCard from './ClearCard.svelte';
 
 // The browser only sees at the next press that the mouse is on something else.

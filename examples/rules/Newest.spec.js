@@ -1,4 +1,4 @@
-import { always, eventually, spec } from 'svelte-tla';
+import { always, eventually, spec } from 'misclick';
 import Newest from './Newest.svelte';
 
 export default spec(Newest, {
