@@ -1,6 +1,6 @@
 // node surface.mjs OUT.json
 // Lists what a page finds in Chromium, Firefox and WebKit: every global, and every member of every interface, with its
-// kind and flags. bind.mjs gives the model what at least two of them have.
+// kind and flags. The list of CSS properties in engine/page/15-properties.js comes from here. Nothing else reads it.
 import { createServer } from 'node:http';
 import { writeFileSync } from 'node:fs';
 import { chromium, firefox, webkit } from 'playwright';
