@@ -107,6 +107,8 @@ function svelte_tests() {
 }
 try {
 	git('worktree', 'add', '--detach', tree, commit);
+	// Some jobs on GitHub do it like this. No test has this name, so the file is only loaded.
+	gate('the self-tests load where nothing is installed', ['--test-name-pattern', '^nothing$', 'gates/selftest.mjs']);
 	const built =
 		['front', 'front/harness', 'examples', 'toolchain/format', 'site'].every((d) => run(`install ${d}`, d, 'npm', install)) &&
 		run('build the engine', 'engine', join(tool('blood'), 'blood'), ['build', '--release']);
