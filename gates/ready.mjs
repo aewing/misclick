@@ -4,7 +4,7 @@
 // it installs a hook that refuses to push a commit that is not noted there, other than to a branch try/... (BUILD.md).
 // What is still open in Svelte's own tests is listed in svelte/open.txt. Anything else there is wrong, and so is a line for
 // something that is not open any more.
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFile, execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync, chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -55,6 +55,29 @@ function run(name, folder, command, list, more = {}) {
 	return false;
 }
 const gate = (name, list, more) => run(name, '.', process.execPath, list, more);
+/** Several at the same time. None of them may depend on how fast the computer is. Most use one core. */
+const together = (gates) =>
+	Promise.all(
+		gates.map(
+			([name, list, more = {}]) =>
+				new Promise((done) => {
+					const began = Date.now();
+					execFile(
+						process.execPath,
+						list,
+						{ cwd: tree, env: { ...env, ...more }, encoding: 'utf8', maxBuffer: 1 << 30 },
+						(error, stdout, stderr) => {
+							console.log(`${error ? 'WRONG' : 'right'}  ${name}, ${Math.round((Date.now() - began) / 1000)} s`);
+							if (error) {
+								wrong++;
+								console.log(`${stdout}${stderr}`.trim().split('\n').slice(-40).join('\n'));
+							}
+							done();
+						}
+					);
+				})
+		)
+	);
 /** Svelte's own tests, of which some are known to be open. */
 function svelte_tests() {
 	const name = "Svelte's own tests",
@@ -97,14 +120,18 @@ try {
 			['nor below a folder', { BASE: '/misclick/' }, ['_site', '/misclick/']]
 		])
 			run(name, 'site', 'sh', ['-c', `npm run build && npm run check -- ${to.join(' ')}`], more);
-		gate('the gates fail for unbuilt parts', ['gates/selftest.mjs']);
-		gate('and where there is no Chrome', ['--test-name-pattern', 'no page gate passes', 'gates/selftest.mjs'], { CHROME: '' });
+		gate('no page gate passes without Chrome', ['--test-name-pattern', 'no page gate passes', 'gates/selftest.mjs'], {
+			CHROME: ''
+		});
 		gate('the record is what Chrome says', ['gates/same/run.mjs', '--engine', 'chrome']);
 		gate('the engine says what Chrome says', ['gates/same/run.mjs']);
-		gate('the same from a copy of the memory', ['gates/same/run.mjs'], { TWICE: '1' });
-		gate('the same with each state written down', ['gates/same/run.mjs'], { STATES: '1' });
-		gate('random programs', ['gates/random/run.mjs', '--count', '5000']);
-		gate('whole runs are judged as TLC does', ['gates/temporal/run.mjs', '--tlc', '40']);
+		await together([
+			['the gates fail for unbuilt parts', ['gates/selftest.mjs']],
+			['the same from a copy of the memory', ['gates/same/run.mjs'], { TWICE: '1' }],
+			['the same with each state written down', ['gates/same/run.mjs'], { STATES: '1' }],
+			['random programs', ['gates/random/run.mjs', '--count', '5000']],
+			['whole runs are judged as TLC does', ['gates/temporal/run.mjs', '--tlc', '40']]
+		]);
 		gate('searches find what is wrong', ['gates/check/run.mjs']);
 		gate('it can be installed and used', ['gates/install.mjs']);
 		svelte_tests();
