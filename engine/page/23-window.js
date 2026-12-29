@@ -1149,7 +1149,7 @@ const plain_getters = (F, about, values) => {
 };
 const Navigator = new_interface('Navigator', null, null, {}),
 	a_navigator = (x) => (x === page.navigator && x !== undefined ? x : illegal());
-page.agent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36';
+page.agent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36';
 page.languages = frozen(['en-US', 'en']);
 page.online = true;
 plain_getters(Navigator, a_navigator, {

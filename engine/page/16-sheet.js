@@ -145,7 +145,7 @@ const flat_lists = set_of('dir dl menu ol ul'),
 	plain_lists = set_of('dir menu ul'),
 	from_start = set_of('dir menu ol ul dd input'),
 	image_like = set_of('img iframe object embed video marquee'),
-	spaced = set_of('img object embed marquee input'),
+	spaced = set_of('img object embed marquee'),
 	around_forms = set_of('table thead tbody tfoot tr');
 /** How many lists are around an element. */
 function lists_around(e, kinds) {
@@ -570,7 +570,7 @@ function attribute_style(e, name) {
 		if (tag === 'body')
 			return pixels_given(e, level ? 'marginwidth' : 'marginheight') ?? pixels_given(e, level ? 'leftmargin' : 'topmargin');
 		if (tag === 'table' && level && ascii_lower(get_attribute(e, 'align') ?? '') === 'center') return 'auto';
-		return (page.old === undefined ? spaced : image_like)[tag] === true
+		return (page.old === undefined ? spaced : image_like)[tag] === true || (tag === 'input' && input_type(e) === 'image')
 			? (pixels_given(e, level ? 'hspace' : 'vspace') ?? share_given(e, level ? 'hspace' : 'vspace'))
 			: undefined;
 	}

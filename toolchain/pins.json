@@ -12,12 +12,12 @@
       "linux-arm64": { "url": "https://github.com/cvc5/ethos/releases/download/ethos-0.3.0/ethos-linux-arm64.zip", "sha256": "c70e073689ab985086a15d102a136a836dfc6e5b23324be90bd3ee0c3b971165" }
     },
     "chrome": {
-      "version": "159.0.8154.112",
-      "linux-x64": { "url": "https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip", "sha256": "6b10f4a9d82f26bff4c2ad4884f3ff955245de7cd8c9ec0745eee485fdd2f4eb" }
+      "version": "160.0.8195.19",
+      "linux-x64": { "url": "https://storage.googleapis.com/chrome-for-testing-public/160.0.8195.19/linux64/chrome-linux64.zip", "sha256": "ba295919382ff9695960754ef033405f1143183b7e2801aeafa73371850e7e88" }
     },
     "chromedriver": {
-      "version": "159.0.8154.112",
-      "linux-x64": { "url": "https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chromedriver-linux64.zip", "sha256": "98c73c3882ea75f7783d6e746ce5e9d03e81132a28c40394e68a52859acd9fa2" }
+      "version": "160.0.8195.19",
+      "linux-x64": { "url": "https://storage.googleapis.com/chrome-for-testing-public/160.0.8195.19/linux64/chromedriver-linux64.zip", "sha256": "24e701febae1e3cc0d1987c8e0c1c61d96c5c37649facd472e4a6bf18eb8933d" }
     },
     "firefox": {
       "version": "162.0.2",

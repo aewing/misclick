@@ -135,14 +135,14 @@ function forget_interest(e, target) {
 	drop_from(page.interests, e);
 	if (target.$interest_from === e) target.$interest_from = undefined;
 }
-/** A popover that is a target closes. The interest in it goes, unless the page keeps it, though it closes nevertheless. */
+/** A popover that is a target closes. The interest in it goes, and the page cannot keep it. */
 function interest_hides(target, events) {
 	const e = target.$interest_from,
 		now = interest_target(e);
 	if (now !== null && now !== target) return;
 	target.$hushes = true;
-	if (now === null || !events || fire(target, 'loseinterest', InterestEvent, false, true, { source: e }, true))
-		forget_interest(e, target);
+	if (now !== null && events) fire(target, 'loseinterest', InterestEvent, false, false, { source: e }, true);
+	forget_interest(e, target);
 }
 /** Escape ends all interest, the latest first. */
 function end_interests() {
